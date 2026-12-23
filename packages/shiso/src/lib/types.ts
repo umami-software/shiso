@@ -191,11 +191,17 @@ export interface FooterLinkColumn {
   items: FooterLinkItem[];
 }
 
+export interface FooterAttributionConfig {
+  label: string;
+  href?: string;
+  target?: LinkTarget;
+}
+
 export interface FooterConfig {
   socials?: ConfigLink[];
   links?: FooterLinkColumn[];
-  /** Show the theme-provided Shiso attribution. Defaults to true. */
-  attribution?: boolean;
+  /** Show the default Shiso attribution, hide it with `false`, or supply custom attribution. Defaults to true. */
+  attribution?: boolean | FooterAttributionConfig;
 }
 
 export interface BannerConfig {
@@ -590,10 +596,16 @@ export interface NormalizedNavbar {
   primary?: NormalizedLink;
 }
 
+export interface NormalizedFooterAttribution {
+  label: string;
+  href?: string;
+  target?: LinkTarget;
+}
+
 export interface NormalizedFooter {
   socials: NormalizedLink[];
   links: FooterLinkColumn[];
-  attribution: boolean;
+  attribution: boolean | NormalizedFooterAttribution;
 }
 
 export interface SiteModel {

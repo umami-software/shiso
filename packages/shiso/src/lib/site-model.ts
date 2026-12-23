@@ -7,10 +7,12 @@ import type {
   ContextualOption,
   ContextualOptionObject,
   DocsConfig,
+  FooterConfig,
   LinkTarget,
   NormalizedDocsConfig,
   NormalizedDocsPage,
   NormalizedFooter,
+  NormalizedFooterAttribution,
   NormalizedLink,
   NormalizedNavbar,
   ResolvedContextualOption,
@@ -59,6 +61,26 @@ function normalizePlayground(config: DocsConfig['api']): SiteModel['api']['playg
   return proxy ? { display, proxy } : { display };
 }
 
+function normalizeFooterAttribution(
+  attribution: FooterConfig['attribution'],
+): boolean | NormalizedFooterAttribution {
+  if (attribution === false) {
+    return false;
+  }
+
+  if (attribution && typeof attribution === 'object') {
+    const label = attribution.label?.trim();
+    if (!label) {
+      return false;
+    }
+
+    const href = attribution.href?.trim() || undefined;
+    return href ? { label, href, target: resolveLinkTarget(href, attribution.target) } : { label };
+  }
+
+  return true;
+}
+
 function normalizeFooter(config: DocsConfig['footer']): NormalizedFooter | null {
   const socials = (config?.socials || []).filter(link => !!link?.href).map(normalizeLink);
   const links = (config?.links || [])
@@ -70,7 +92,7 @@ function normalizeFooter(config: DocsConfig['footer']): NormalizedFooter | null 
         target: resolveLinkTarget(item.href, item.target),
       })),
     }));
-  const attribution = config?.attribution !== false;
+  const attribution = normalizeFooterAttribution(config?.attribution);
 
   return socials.length || links.length || attribution ? { socials, links, attribution } : null;
 }

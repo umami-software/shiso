@@ -125,12 +125,24 @@ of `items`. Columns appear above the footer's bottom row.
 ### Attribution
 
 The Shiso attribution is shown by default. Set `attribution` to `false` to hide
-it.
+it, or pass an object with `label` (and optional `href` and `target`) to
+customize it.
 
 ```json
 {
   "footer": {
     "attribution": false
+  }
+}
+```
+
+```json
+{
+  "footer": {
+    "attribution": {
+      "label": "Made by Acme",
+      "href": "https://example.com"
+    }
   }
 }
 ```

@@ -24,6 +24,10 @@
     ]
   },
   "footer": {
+    "attribution": {
+      "label": "Made by Umami Software",
+      "href": "https://umami.software"
+    },
     "socials": [
       {
         "icon": "github",

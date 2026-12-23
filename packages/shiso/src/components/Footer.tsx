@@ -45,13 +45,26 @@ export function Footer({
       )}
       {attribution || socials.length > 0 ? (
         <div className="flex items-center justify-between gap-4">
-          {attribution ? (
+          {attribution === true ? (
             <a
               href="https://shiso.umami.is?ref=docs-footer"
               className="text-sm hover:text-foreground"
             >
               {labels.poweredBy} <span className="font-bold">shiso</span>
             </a>
+          ) : attribution ? (
+            attribution.href ? (
+              <a
+                href={attribution.href}
+                target={attribution.target}
+                rel={attribution.target === '_blank' ? 'noreferrer' : undefined}
+                className="text-sm hover:text-foreground"
+              >
+                {attribution.label}
+              </a>
+            ) : (
+              <span className="text-sm">{attribution.label}</span>
+            )
           ) : (
             <span />
           )}

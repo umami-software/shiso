@@ -473,12 +473,44 @@ describe('supported keys stay strictly validated', () => {
     ).toBe(false);
   });
 
-  it('accepts boolean footer attribution and rejects attribution objects', () => {
+  it('accepts boolean or custom footer attribution objects and rejects invalid objects', () => {
     expect(validateConfig({ ...minimal, footer: { attribution: true } }, schema).valid).toBe(true);
     expect(validateConfig({ ...minimal, footer: { attribution: false } }, schema).valid).toBe(true);
     expect(
-      validateConfig({ ...minimal, footer: { attribution: { label: 'Powered by Shiso' } } }, schema)
-        .valid,
+      validateConfig(
+        { ...minimal, footer: { attribution: { label: 'Made by Umami Software' } } },
+        schema,
+      ).valid,
+    ).toBe(true);
+    expect(
+      validateConfig(
+        {
+          ...minimal,
+          footer: {
+            attribution: {
+              label: 'Made by Umami Software',
+              href: 'https://umami.software',
+              target: '_blank',
+            },
+          },
+        },
+        schema,
+      ).valid,
+    ).toBe(true);
+    expect(
+      validateConfig(
+        { ...minimal, footer: { attribution: { href: 'https://umami.software' } } },
+        schema,
+      ).valid,
+    ).toBe(false);
+    expect(
+      validateConfig({ ...minimal, footer: { attribution: { label: '' } } }, schema).valid,
+    ).toBe(false);
+    expect(
+      validateConfig(
+        { ...minimal, footer: { attribution: { label: 'Made by Umami Software', extra: true } } },
+        schema,
+      ).valid,
     ).toBe(false);
   });
 

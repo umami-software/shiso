@@ -666,9 +666,31 @@
           }
         },
         "attribution": {
-          "allOf": [{ "$ref": "#/definitions/booleanValue" }],
-          "description": "Show the Shiso attribution in the footer. Defaults to true.",
-          "default": true
+          "description": "Show the default Shiso attribution, hide it with false, or supply a custom label and optional link. Defaults to true.",
+          "default": true,
+          "anyOf": [
+            { "type": "boolean" },
+            {
+              "type": "object",
+              "anyOf": [{ "required": ["$ref"] }, { "required": ["label"] }],
+              "additionalProperties": false,
+              "properties": {
+                "$ref": { "$ref": "#/definitions/configRef" },
+                "label": {
+                  "allOf": [{ "$ref": "#/definitions/nonEmptyStringValue" }],
+                  "description": "Visible attribution text."
+                },
+                "href": {
+                  "allOf": [{ "$ref": "#/definitions/nonEmptyStringValue" }],
+                  "description": "Optional link destination URL."
+                },
+                "target": {
+                  "allOf": [{ "$ref": "#/definitions/targetValue" }],
+                  "description": "Browsing context for the attribution link. Defaults from href."
+                }
+              }
+            }
+          ]
         }
       }
     },

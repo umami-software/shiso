@@ -112,6 +112,73 @@ describe('site model', () => {
     ]);
     expect(site.footer?.attribution).toBe(true);
   });
+
+  it('normalizes custom footer attribution with optional href and link targets', () => {
+    const external = resolveSiteModel(
+      {
+        navigation: { pages: ['index'] },
+        footer: {
+          attribution: {
+            label: '  Made by Umami Software  ',
+            href: 'https://umami.software',
+          },
+        },
+      },
+      docs,
+    );
+    expect(external.footer?.attribution).toEqual({
+      label: 'Made by Umami Software',
+      href: 'https://umami.software',
+      target: '_blank',
+    });
+
+    const internal = resolveSiteModel(
+      {
+        navigation: { pages: ['index'] },
+        footer: {
+          attribution: {
+            label: 'About us',
+            href: '/about',
+          },
+        },
+      },
+      docs,
+    );
+    expect(internal.footer?.attribution).toEqual({
+      label: 'About us',
+      href: '/about',
+      target: '_self',
+    });
+
+    const labelOnly = resolveSiteModel(
+      {
+        navigation: { pages: ['index'] },
+        footer: {
+          attribution: {
+            label: 'Made by Umami Software',
+          },
+        },
+      },
+      docs,
+    );
+    expect(labelOnly.footer?.attribution).toEqual({
+      label: 'Made by Umami Software',
+    });
+
+    const blankLabel = resolveSiteModel(
+      {
+        navigation: { pages: ['index'] },
+        footer: {
+          attribution: {
+            label: '   ',
+            href: 'https://umami.software',
+          },
+        },
+      },
+      docs,
+    );
+    expect(blankLabel.footer).toBeNull();
+  });
 });
 
 describe('contextual actions', () => {
