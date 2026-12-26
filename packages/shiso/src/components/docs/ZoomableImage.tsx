@@ -20,7 +20,11 @@ export function ZoomableImage({
       {...props}
       src={src}
       alt={alt}
-      className={cn('block h-auto max-w-full rounded-lg', noZoom && 'my-6', className)}
+      className={cn(
+        'shiso:block shiso:h-auto shiso:max-w-full shiso:rounded-lg',
+        noZoom && 'shiso:my-6',
+        className,
+      )}
     />
   );
 
@@ -37,7 +41,7 @@ export function ZoomableImage({
           <button
             type="button"
             data-slot="zoomable-image"
-            className="my-6 block w-fit max-w-full cursor-zoom-in rounded-lg text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="shiso:my-6 shiso:block shiso:w-fit shiso:max-w-full shiso:cursor-zoom-in shiso:rounded-lg shiso:border-0 shiso:bg-transparent shiso:p-0 shiso:text-left shiso:outline-none shiso:focus-visible:ring-3 shiso:focus-visible:ring-ring/50"
             aria-label={label}
           />
         }
@@ -46,16 +50,16 @@ export function ZoomableImage({
       </DialogTrigger>
       <DialogContent
         showCloseButton={false}
-        overlayClassName="bg-black/80 supports-backdrop-filter:backdrop-blur-sm"
-        className="flex max-h-[calc(100vh-2rem)] w-auto max-w-[calc(100vw-2rem)] items-center justify-center bg-transparent p-0 ring-0 shadow-none sm:max-w-[calc(100vw-2rem)]"
+        overlayClassName="shiso:bg-black/80 shiso:supports-backdrop-filter:backdrop-blur-sm"
+        className="shiso:flex shiso:max-h-[calc(100vh-2rem)] shiso:w-auto shiso:max-w-[calc(100vw-2rem)] shiso:items-center shiso:justify-center shiso:bg-transparent shiso:p-0 shiso:ring-0 shiso:shadow-none shiso:sm:max-w-[calc(100vw-2rem)]"
       >
-        <DialogTitle className="sr-only">{alt || labels.fullSizeImage}</DialogTitle>
+        <DialogTitle className="shiso:sr-only">{alt || labels.fullSizeImage}</DialogTitle>
         <img
           src={src}
           srcSet={props.srcSet}
           sizes={props.sizes}
           alt={alt || ''}
-          className="max-h-[calc(100vh-2rem)] max-w-[calc(100vw-2rem)] object-contain"
+          className="shiso:max-h-[calc(100vh-2rem)] shiso:max-w-[calc(100vw-2rem)] shiso:object-contain"
         />
       </DialogContent>
     </Dialog>

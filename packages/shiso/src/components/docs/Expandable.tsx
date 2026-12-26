@@ -14,9 +14,9 @@ export function Expandable({ title, children, defaultOpen = false }: ExpandableP
     <Collapsible defaultOpen={defaultOpen} className={styles.accordion}>
       <div className={styles.accordionItem}>
         <CollapsibleTrigger
-          className={`${styles.expandableTrigger} group/collapsible-trigger flex w-full justify-start gap-2 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50`}
+          className={`${styles.expandableTrigger} shiso:group/collapsible-trigger shiso:flex shiso:w-full shiso:cursor-pointer shiso:justify-start shiso:gap-2 shiso:border-0 shiso:bg-transparent shiso:text-left shiso:outline-none shiso:focus-visible:ring-3 shiso:focus-visible:ring-ring/50`}
         >
-          <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-aria-expanded/collapsible-trigger:rotate-90" />
+          <ChevronRight className="shiso:size-4 shiso:shrink-0 shiso:text-muted-foreground shiso:transition-transform shiso:group-aria-expanded/collapsible-trigger:rotate-90" />
           {title}
         </CollapsibleTrigger>
         <CollapsibleContent>

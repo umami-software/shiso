@@ -11,7 +11,7 @@ function FieldChildren({ node }: { node: SchemaNode }) {
     <>
       {node.description}
       {node.enum && node.enum.length > 0 && (
-        <div className="mt-1">
+        <div className="shiso:mt-1">
           {labels.fieldOptions}{' '}
           {node.enum.map((value, index) => (
             <span key={value}>

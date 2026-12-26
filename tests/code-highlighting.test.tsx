@@ -36,7 +36,7 @@ describe('code highlighting pipeline', () => {
     expect(ts).toContain('data-line-numbers="true"');
     // data-line-start / data-line-count are consumed by CodeBlock, not forwarded.
     expect(ts).toContain('counter-reset:line 4');
-    expect(ts).toContain('--code-gutter:1ch');
+    expect(ts).toContain('--shiso-code-gutter:1ch');
     expect(ts).not.toContain('data-line-start=');
     expect(ts.match(/data-highlighted=""/g)).toHaveLength(1);
   });

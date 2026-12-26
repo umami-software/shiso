@@ -1,6 +1,6 @@
 ---
 title: Appearance
-description: Theme mode, fonts, colors, code blocks, backgrounds, and page title breadcrumbs.
+description: Theme mode, fonts, colors, code blocks, backgrounds, CSS variables, and style isolation.
 ---
 
 These `docs.json` keys control how your site looks. All of them are optional.
@@ -101,4 +101,152 @@ be a single path used in both modes.
     "image": { "light": "/bg.png", "dark": "/bg-dark.png" }
   }
 }
+```
+
+## Custom CSS and theme variables
+
+Shiso namespaces its theme custom properties with `--shiso-` and prefixes its
+internal Tailwind utilities with `shiso:` so your site can load a component
+library and its own Tailwind build in either stylesheet order without colliding
+with Shiso's navigation, typography, Markdown, code blocks, or overlays.
+
+### Supported theme overrides
+
+Override any of these variables in `styles.css` on `:root` (light mode) or
+`[data-theme="dark"]` (dark mode):
+
+| Variable | Light default | Dark default | Used for |
+| --- | --- | --- | --- |
+| `--shiso-font-sans` | `"Inter Variable", system-ui, ...` | Inherited | Body and navigation font stack |
+| `--shiso-font-mono` | `"JetBrains Mono", ui-monospace, ...` | Inherited | Inline code and code blocks |
+| `--shiso-font-heading` | `var(--shiso-font-sans)` | Inherited | Page title and Markdown headings |
+| `--shiso-font-body-weight` | `400` | Inherited | Body copy font weight |
+| `--shiso-font-heading-weight` | `600` (`700` for page `<h1>`) | Inherited | Heading font weight |
+| `--shiso-header-height` | `3rem` | Inherited | Sticky header height and sidebar offset |
+| `--shiso-radius` | `0.625rem` | Inherited | Base border radius for components and tables |
+| `--shiso-background` | `#ffffff` | `#0a0a0a` | Page canvas background |
+| `--shiso-foreground` | `#171717` | `#fafafa` | Primary text color |
+| `--shiso-card` | `#fafafa` | `#171717` | Code blocks, cards, and callout surfaces |
+| `--shiso-popover` | `#ffffff` | `#171717` | Dialogs, dropdowns, and sheets |
+| `--shiso-primary` | `#16a34a` | `#16a34a` | Brand accent, active tab underline, focus highlights |
+| `--shiso-primary-foreground` | `#ffffff` | `#ffffff` | Text on filled primary surfaces |
+| `--shiso-muted` | `#f5f5f5` | `#262626` | Subtle control fills and hover states |
+| `--shiso-muted-foreground` | `#737373` | `#a3a3a3` | Secondary and subdued text |
+| `--shiso-accent` | `#f5f5f5` | `#262626` | Filled hover/focus highlight surface |
+| `--shiso-accent-foreground` | `#171717` | `#fafafa` | Text on filled `--shiso-accent` surfaces |
+| `--shiso-destructive` | `#dc2626` | `#f87171` | Danger callouts and error states |
+| `--shiso-border` | `#e5e5e5` | `#262626` | Borders and table rules |
+| `--shiso-input` | `#d4d4d4` | `#404040` | Input borders, blockquotes, scrollbars |
+| `--shiso-ring` | `#16a34a` | `#22c55e` | Keyboard focus rings |
+| `--shiso-sidebar-foreground` | `var(--shiso-foreground)` | `var(--shiso-foreground)` | Sidebar headings and text-only hover states |
+| `--shiso-sidebar-primary` | `#16a34a` | `#22c55e` | Active sidebar item text and border |
+| `--shiso-sidebar-accent` | `var(--shiso-accent)` | `var(--shiso-accent)` | Filled hover surface in the sidebar |
+| `--shiso-sidebar-accent-foreground` | `var(--shiso-accent-foreground)` | `var(--shiso-accent-foreground)` | Text on filled sidebar accent surfaces |
+| `--shiso-sidebar-border` | `var(--shiso-border)` | `var(--shiso-border)` | Sidebar tree guide lines |
+
+```css
+/* styles.css */
+:root {
+  --shiso-primary: #2563eb;
+  --shiso-ring: #2563eb;
+  --shiso-sidebar-primary: #2563eb;
+  --shiso-radius: 0.5rem;
+}
+
+[data-theme="dark"] {
+  --shiso-primary: #60a5fa;
+  --shiso-ring: #60a5fa;
+  --shiso-sidebar-primary: #60a5fa;
+}
+```
+
+### Precedence
+
+Theme values resolve in this order, from lowest to highest priority, regardless
+of whether your `styles.css` loads before or after `@umami/shiso/styles.css`:
+
+1. **Shiso defaults** (`@layer shiso.theme` in `@umami/shiso/styles.css`)
+2. **`docs.json` configuration** (`colors`, `fonts`, `background` — emitted as
+   unlayered `:root`, `:root:where(:not([data-theme="dark"]))`, and
+   `[data-theme="dark"]` rules in `<head>`)
+3. **Site `styles.css` overrides** (unlayered `:root` and `[data-theme="dark"]`
+   rules loaded after `<head>`)
+
+### Utilities in MDX and standalone pages
+
+- **Built-in prefixed utilities:** Shiso compiles `shiso:`-prefixed Tailwind
+  utilities across your `content/` directory out of the box (for example,
+  `shiso:flex`, `shiso:dark:hidden`, `shiso:text-muted-foreground`). When passed
+  to Shiso components such as `<Button className="shiso:h-11 shiso:px-6" />`,
+  `shiso:` utilities merge cleanly with the component's defaults.
+- **Your own Tailwind build:** If your site already loads Tailwind (for example
+  alongside a component library), import `@import "tailwindcss";` in your own
+  `styles.css` and write unprefixed utilities in your components and demos as
+  usual. User-supplied unprefixed `className` values passed to Shiso components
+  are preserved untouched, and you never need `@source` to scan
+  `@umami/shiso/dist`.
+- **Embedded demos:** Wrap live component previews in `.not-prose` to opt them
+  out of Shiso's Markdown prose styles. Shiso omits global Tailwind Preflight
+  and contains its own resets to Shiso-owned chrome, portaled overlays, and
+  non-`.not-prose` prose elements.
+
+### Migrating from earlier versions
+
+<Warning>
+  **Breaking changes:** Shiso's theme variables now use the `--shiso-` prefix,
+  internal Tailwind utilities use the `shiso:` prefix, global Preflight is no
+  longer emitted by `@umami/shiso/styles.css`, and unused tokens (`--chart-1`
+  through `--chart-5`, `--sidebar`, `--sidebar-primary-foreground`,
+  `--sidebar-ring`, `--card-foreground`, `--popover-foreground`, `--secondary`,
+  `--secondary-foreground`) were removed.
+</Warning>
+
+#### Variable overrides
+
+```css
+/* Before */
+:root {
+  --primary: #2563eb;
+  --background: #f8fafc;
+  --header-height: 3.5rem;
+}
+
+/* After */
+:root {
+  --shiso-primary: #2563eb;
+  --shiso-background: #f8fafc;
+  --shiso-header-height: 3.5rem;
+}
+```
+
+#### Utilities in authored MDX and standalone pages
+
+If you previously relied on Shiso's unprefixed Tailwind classes without loading
+your own Tailwind build, add the `shiso:` prefix (or import Tailwind in your own
+`styles.css`):
+
+```tsx
+/* Before */
+<div className="mx-auto max-w-3xl text-center">
+  <img src="/preview-light.svg" className="block dark:hidden" />
+  <img src="/preview-dark.svg" className="hidden dark:block" />
+</div>
+
+/* After */
+<div className="shiso:mx-auto shiso:max-w-3xl shiso:text-center">
+  <img src="/preview-light.svg" className="shiso:block shiso:dark:hidden" />
+  <img src="/preview-dark.svg" className="shiso:hidden shiso:dark:block" />
+</div>
+```
+
+#### Opt-in legacy variable aliases
+
+If you have standalone site CSS that reads old variable names such as
+`var(--primary)` or `var(--header-height)` and you are **not** loading a
+conflicting component library, you can opt in to read-only aliases while
+migrating:
+
+```css
+/* styles.css — opt-in only; do not use alongside a host theme that owns --primary etc. */
+@import "@umami/shiso/compat.css";
 ```

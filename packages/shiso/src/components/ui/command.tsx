@@ -15,7 +15,7 @@ function Command({ className, ...props }: React.ComponentProps<typeof CommandPri
     <CommandPrimitive
       data-slot="command"
       className={cn(
-        'flex size-full flex-col overflow-hidden rounded-xl bg-popover p-1 text-popover-foreground',
+        'shiso:flex shiso:size-full shiso:flex-col shiso:overflow-hidden shiso:rounded-xl shiso:bg-popover shiso:p-1 shiso:text-foreground',
         className,
       )}
       {...props}
@@ -39,12 +39,15 @@ function CommandDialog({
 }) {
   return (
     <Dialog {...props}>
-      <DialogHeader className="sr-only">
+      <DialogHeader className="shiso:sr-only">
         <DialogTitle>{title}</DialogTitle>
         <DialogDescription>{description}</DialogDescription>
       </DialogHeader>
       <DialogContent
-        className={cn('top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0', className)}
+        className={cn(
+          'shiso:top-1/3 shiso:translate-y-0 shiso:overflow-hidden shiso:rounded-xl! shiso:p-0',
+          className,
+        )}
         showCloseButton={showCloseButton}
       >
         {children}
@@ -58,12 +61,15 @@ function CommandInput({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   return (
-    <div data-slot="command-input-wrapper" className="flex items-center gap-2 px-4 py-3">
-      <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
+    <div
+      data-slot="command-input-wrapper"
+      className="shiso:flex shiso:items-center shiso:gap-2 shiso:px-4 shiso:py-3"
+    >
+      <SearchIcon className="shiso:size-4 shiso:shrink-0 shiso:text-muted-foreground" />
       <CommandPrimitive.Input
         data-slot="command-input"
         className={cn(
-          'w-full border-0 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50',
+          'shiso:w-full shiso:border-0 shiso:bg-transparent shiso:text-base shiso:text-foreground shiso:outline-none shiso:placeholder:text-muted-foreground shiso:disabled:cursor-not-allowed shiso:disabled:opacity-50',
           className,
         )}
         {...props}
@@ -77,7 +83,7 @@ function CommandList({ className, ...props }: React.ComponentProps<typeof Comman
     <CommandPrimitive.List
       data-slot="command-list"
       className={cn(
-        'no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none',
+        'shiso:max-h-72 shiso:scroll-py-1 shiso:overflow-x-hidden shiso:overflow-y-auto shiso:outline-none shiso:[scrollbar-width:none] shiso:[&::-webkit-scrollbar]:hidden',
         className,
       )}
       {...props}
@@ -92,7 +98,7 @@ function CommandEmpty({
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
-      className={cn('py-6 text-center text-sm', className)}
+      className={cn('shiso:py-6 shiso:text-center shiso:text-sm', className)}
       {...props}
     />
   );
@@ -106,7 +112,7 @@ function CommandGroup({
     <CommandPrimitive.Group
       data-slot="command-group"
       className={cn(
-        'overflow-hidden p-1 text-foreground **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground',
+        'shiso:overflow-hidden shiso:p-1 shiso:text-foreground shiso:**:[[cmdk-group-heading]]:px-2 shiso:**:[[cmdk-group-heading]]:py-1.5 shiso:**:[[cmdk-group-heading]]:text-xs shiso:**:[[cmdk-group-heading]]:font-medium shiso:**:[[cmdk-group-heading]]:text-muted-foreground',
         className,
       )}
       {...props}
@@ -121,7 +127,7 @@ function CommandSeparator({
   return (
     <CommandPrimitive.Separator
       data-slot="command-separator"
-      className={cn('-mx-1 h-px bg-border', className)}
+      className={cn('shiso:-mx-1 shiso:h-px shiso:bg-border', className)}
       {...props}
     />
   );
@@ -136,13 +142,13 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-muted data-[selected=true]:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[selected=true]:*:[svg]:text-foreground",
+        "shiso:group/command-item shiso:relative shiso:flex shiso:cursor-default shiso:items-center shiso:gap-2 shiso:rounded-sm shiso:px-2 shiso:py-1.5 shiso:text-sm shiso:outline-hidden shiso:select-none shiso:in-data-[slot=dialog-content]:rounded-lg! shiso:data-[disabled=true]:pointer-events-none shiso:data-[disabled=true]:opacity-50 shiso:data-[selected=true]:bg-muted shiso:data-[selected=true]:text-foreground shiso:[&_svg]:pointer-events-none shiso:[&_svg]:shrink-0 shiso:[&_svg:not([class*='size-'])]:size-4 shiso:data-[selected=true]:*:[svg]:text-foreground",
         className,
       )}
       {...props}
     >
       {children}
-      <CheckIcon className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+      <CheckIcon className="shiso:ml-auto shiso:opacity-0 shiso:group-has-data-[slot=command-shortcut]/command-item:hidden shiso:group-data-[checked=true]/command-item:opacity-100" />
     </CommandPrimitive.Item>
   );
 }
@@ -152,7 +158,7 @@ function CommandShortcut({ className, ...props }: React.ComponentProps<'span'>) 
     <span
       data-slot="command-shortcut"
       className={cn(
-        'ml-auto text-xs tracking-widest text-muted-foreground group-data-[selected=true]/command-item:text-foreground',
+        'shiso:ml-auto shiso:text-xs shiso:tracking-widest shiso:text-muted-foreground shiso:group-data-[selected=true]/command-item:text-foreground',
         className,
       )}
       {...props}

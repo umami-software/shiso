@@ -8,19 +8,22 @@ function Tabs({ className, orientation = 'horizontal', ...props }: TabsPrimitive
     <TabsPrimitive.Root
       data-slot="tabs"
       data-orientation={orientation}
-      className={cn('group/tabs flex gap-2 data-[orientation=horizontal]:flex-col', className)}
+      className={cn(
+        'shiso:group/tabs shiso:flex shiso:gap-2 shiso:data-[orientation=horizontal]:flex-col',
+        className,
+      )}
       {...props}
     />
   );
 }
 
 const tabsListVariants = cva(
-  'group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-[orientation=horizontal]/tabs:h-8 group-data-[orientation=vertical]/tabs:h-fit group-data-[orientation=vertical]/tabs:flex-col data-[variant=line]:rounded-none',
+  'shiso:group/tabs-list shiso:inline-flex shiso:w-fit shiso:items-center shiso:justify-center shiso:rounded-lg shiso:p-[3px] shiso:text-muted-foreground shiso:group-data-[orientation=horizontal]/tabs:h-8 shiso:group-data-[orientation=vertical]/tabs:h-fit shiso:group-data-[orientation=vertical]/tabs:flex-col shiso:data-[variant=line]:rounded-none',
   {
     variants: {
       variant: {
-        default: 'bg-muted',
-        line: 'gap-1 bg-transparent',
+        default: 'shiso:bg-muted',
+        line: 'shiso:gap-1 shiso:bg-transparent',
       },
     },
     defaultVariants: {
@@ -49,10 +52,10 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
       className={cn(
-        "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        'group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent',
-        'data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground',
-        'after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-[orientation=horizontal]/tabs:after:inset-x-0 group-data-[orientation=horizontal]/tabs:after:bottom-0 group-data-[orientation=horizontal]/tabs:after:h-px group-data-[orientation=vertical]/tabs:after:inset-y-0 group-data-[orientation=vertical]/tabs:after:right-0 group-data-[orientation=vertical]/tabs:after:w-px group-data-[variant=line]/tabs-list:data-active:after:opacity-100',
+        "shiso:relative shiso:inline-flex shiso:h-[calc(100%-1px)] shiso:flex-1 shiso:cursor-pointer shiso:items-center shiso:justify-center shiso:gap-1.5 shiso:rounded-md shiso:border shiso:border-transparent shiso:bg-transparent shiso:px-1.5 shiso:py-0.5 shiso:text-sm shiso:font-medium shiso:whitespace-nowrap shiso:text-foreground/60 shiso:transition-all shiso:group-data-[orientation=vertical]/tabs:w-full shiso:group-data-[orientation=vertical]/tabs:justify-start shiso:hover:text-foreground shiso:focus-visible:border-ring shiso:focus-visible:ring-[3px] shiso:focus-visible:ring-ring/50 shiso:focus-visible:outline-1 shiso:focus-visible:outline-ring shiso:disabled:pointer-events-none shiso:disabled:opacity-50 shiso:has-data-[icon=inline-end]:pr-1 shiso:has-data-[icon=inline-start]:pl-1 shiso:aria-disabled:pointer-events-none shiso:aria-disabled:opacity-50 shiso:dark:text-muted-foreground shiso:dark:hover:text-foreground shiso:group-data-[variant=default]/tabs-list:data-active:shadow-sm shiso:group-data-[variant=line]/tabs-list:data-active:shadow-none shiso:[&_svg]:pointer-events-none shiso:[&_svg]:shrink-0 shiso:[&_svg:not([class*='size-'])]:size-4",
+        'shiso:group-data-[variant=line]/tabs-list:bg-transparent shiso:group-data-[variant=line]/tabs-list:data-active:bg-transparent shiso:dark:group-data-[variant=line]/tabs-list:data-active:border-transparent shiso:dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent',
+        'shiso:data-active:bg-background shiso:data-active:text-foreground shiso:dark:data-active:border-input shiso:dark:data-active:bg-input/30 shiso:dark:data-active:text-foreground',
+        'shiso:after:absolute shiso:after:bg-foreground shiso:after:opacity-0 shiso:after:transition-opacity shiso:group-data-[orientation=horizontal]/tabs:after:inset-x-0 shiso:group-data-[orientation=horizontal]/tabs:after:bottom-0 shiso:group-data-[orientation=horizontal]/tabs:after:h-px shiso:group-data-[orientation=vertical]/tabs:after:inset-y-0 shiso:group-data-[orientation=vertical]/tabs:after:right-0 shiso:group-data-[orientation=vertical]/tabs:after:w-px shiso:group-data-[variant=line]/tabs-list:data-active:after:opacity-100',
         className,
       )}
       {...props}
@@ -64,7 +67,7 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
   return (
     <TabsPrimitive.Panel
       data-slot="tabs-content"
-      className={cn('flex-1 text-sm outline-none', className)}
+      className={cn('shiso:flex-1 shiso:text-sm shiso:outline-none', className)}
       {...props}
     />
   );

@@ -1,0 +1,38 @@
+/* Opt-in read aliases for sites migrating from Shiso's legacy unprefixed CSS
+   variables (such as --primary or --header-height) to --shiso-*.
+   Do not import this alongside a component library or host theme that owns
+   unprefixed tokens, as it defines unprefixed custom properties on :root. */
+@layer shiso.theme {
+  :root,
+  [data-theme="dark"] {
+    --font-sans: var(--shiso-font-sans);
+    --font-mono: var(--shiso-font-mono);
+    --font-heading: var(--shiso-font-heading);
+    --header-height: var(--shiso-header-height);
+    --radius: var(--shiso-radius);
+
+    --background: var(--shiso-background);
+    --foreground: var(--shiso-foreground);
+    --card: var(--shiso-card);
+    --card-foreground: var(--shiso-foreground);
+    --popover: var(--shiso-popover);
+    --popover-foreground: var(--shiso-foreground);
+    --primary: var(--shiso-primary);
+    --primary-foreground: var(--shiso-primary-foreground);
+    --secondary: var(--shiso-muted);
+    --secondary-foreground: var(--shiso-foreground);
+    --muted: var(--shiso-muted);
+    --muted-foreground: var(--shiso-muted-foreground);
+    --accent: var(--shiso-accent);
+    --accent-foreground: var(--shiso-accent-foreground);
+    --destructive: var(--shiso-destructive);
+    --border: var(--shiso-border);
+    --input: var(--shiso-input);
+    --ring: var(--shiso-ring);
+    --sidebar-foreground: var(--shiso-sidebar-foreground);
+    --sidebar-primary: var(--shiso-sidebar-primary);
+    --sidebar-accent: var(--shiso-sidebar-accent);
+    --sidebar-accent-foreground: var(--shiso-sidebar-accent-foreground);
+    --sidebar-border: var(--shiso-sidebar-border);
+  }
+}

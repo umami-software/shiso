@@ -34,7 +34,7 @@ export function Button({
   );
   // MDX wraps block-level children in <p>; strip its margins so the label
   // stays centered against the icon.
-  const baseClassName = cn(resolvedIcon ? 'gap-2' : '', '[&_p]:m-0', className);
+  const baseClassName = cn(resolvedIcon ? 'shiso:gap-2' : '', 'shiso:[&_p]:m-0', className);
 
   if (!href) {
     return (
@@ -46,7 +46,7 @@ export function Button({
 
   const linkClassName = cn(
     buttonVariants({ variant, size }),
-    'no-underline hover:no-underline active:no-underline',
+    'shiso:no-underline shiso:hover:no-underline shiso:active:no-underline',
     baseClassName,
   );
   const external = /^https?:\/\//i.test(href);

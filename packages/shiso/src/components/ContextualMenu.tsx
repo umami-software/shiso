@@ -42,14 +42,18 @@ export function ContextualMenu({
   };
 
   const optionIcon = (option: ResolvedContextualOption, showCopied = false) =>
-    showCopied && copied ? <Check className="size-3.5" /> : <ConfiguredIcon icon={option.icon} />;
+    showCopied && copied ? (
+      <Check className="shiso:size-3.5" />
+    ) : (
+      <ConfiguredIcon icon={option.icon} />
+    );
 
   return (
-    <div className="inline-flex shrink-0 items-stretch">
+    <div className="shiso:inline-flex shiso:shrink-0 shiso:items-stretch">
       <Button
         variant="outline"
         size="sm"
-        className="rounded-r-none bg-card text-foreground only:rounded-md"
+        className="shiso:rounded-r-none shiso:bg-card shiso:text-foreground shiso:only:rounded-md"
         onClick={() => runOption(primary)}
       >
         {optionIcon(primary, primary.action === 'copy')}
@@ -62,25 +66,29 @@ export function ContextualMenu({
               <Button
                 variant="outline"
                 size="icon-sm"
-                className="rounded-l-none border-l-0 bg-card"
+                className="shiso:rounded-l-none shiso:border-l-0 shiso:bg-card"
                 aria-label={labels.moreOptions}
               />
             }
           >
-            <ChevronRight className="size-3.5 rotate-90" />
+            <ChevronRight className="shiso:size-3.5 shiso:rotate-90" />
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-60">
+          <DropdownMenuContent align="end" className="shiso:w-60">
             {options.map(option => (
               <DropdownMenuItem
                 key={option.key}
-                className="flex-row items-start gap-2 px-2.5 py-1.5"
+                className="shiso:flex-row shiso:items-start shiso:gap-2 shiso:px-2.5 shiso:py-1.5"
                 onClick={() => runOption(option)}
               >
-                <span className="mt-0.5">{optionIcon(option)}</span>
-                <span className="flex flex-col gap-0.5">
-                  <span className="text-[0.85rem] font-medium text-foreground">{option.title}</span>
+                <span className="shiso:mt-0.5">{optionIcon(option)}</span>
+                <span className="shiso:flex shiso:flex-col shiso:gap-0.5">
+                  <span className="shiso:text-[0.85rem] shiso:font-medium shiso:text-foreground">
+                    {option.title}
+                  </span>
                   {option.description ? (
-                    <span className="text-xs text-muted-foreground">{option.description}</span>
+                    <span className="shiso:text-xs shiso:text-muted-foreground">
+                      {option.description}
+                    </span>
                   ) : null}
                 </span>
               </DropdownMenuItem>

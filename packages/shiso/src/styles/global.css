@@ -1,18 +1,54 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@layer theme, base, shiso;
+@layer shiso {
+  @layer theme, base, components, utilities;
+}
+@import "tailwindcss/theme.css" layer(shiso.theme) prefix(shiso);
+@import "tailwindcss/utilities.css" layer(shiso.utilities) prefix(shiso);
+@import "tw-animate-css/prefix";
 @import "./tokens.css";
 @source "../";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* tw-animate-css defines these keyframes against Radix-style height variables
-   (--radix-accordion-content-height etc.). Base UI exposes the panel height as
-   --accordion-panel-height instead, so the originals resolve to `auto` and the
-   open/close animation jumps. Redefining them inside @theme replaces the
-   originals in Tailwind's emitted output (a plain top-level @keyframes rule
-   would lose: Tailwind emits theme keyframes at the end of the stylesheet). */
+/* Redefine enter/exit and accordion animations with Shiso-namespaced keyframes
+   so they never collide with consumer animations, and so accordions animate
+   against Base UI's --accordion-panel-height instead of Radix's height var. */
 @theme inline {
-  @keyframes accordion-down {
+  --animate-in: shiso-enter var(--tw-animation-duration, var(--tw-duration, 0.15s))
+    var(--tw-ease, ease) var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1)
+    var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+  --animate-out: shiso-exit var(--tw-animation-duration, var(--tw-duration, 0.15s))
+    var(--tw-ease, ease) var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1)
+    var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+  --animate-accordion-down: shiso-accordion-down
+    var(--tw-animation-duration, var(--tw-duration, 0.2s)) var(--tw-ease, ease-out)
+    var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1)
+    var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+  --animate-accordion-up: shiso-accordion-up var(--tw-animation-duration, var(--tw-duration, 0.2s))
+    var(--tw-ease, ease-out) var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1)
+    var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+
+  @keyframes shiso-enter {
+    from {
+      opacity: var(--tw-enter-opacity, 1);
+      transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0)
+        scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), var(--tw-enter-scale, 1))
+        rotate(var(--tw-enter-rotate, 0));
+      filter: blur(var(--tw-enter-blur, 0));
+    }
+  }
+
+  @keyframes shiso-exit {
+    to {
+      opacity: var(--tw-exit-opacity, 1);
+      transform: translate3d(var(--tw-exit-translate-x, 0), var(--tw-exit-translate-y, 0), 0)
+        scale3d(var(--tw-exit-scale, 1), var(--tw-exit-scale, 1), var(--tw-exit-scale, 1))
+        rotate(var(--tw-exit-rotate, 0));
+      filter: blur(var(--tw-exit-blur, 0));
+    }
+  }
+
+  @keyframes shiso-accordion-down {
     from {
       height: 0;
     }
@@ -21,7 +57,7 @@
     }
   }
 
-  @keyframes accordion-up {
+  @keyframes shiso-accordion-up {
     from {
       height: var(--accordion-panel-height);
     }
@@ -31,72 +67,133 @@
   }
 }
 
-@layer base {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
-  * {
-    margin: 0;
-    padding: 0;
-    border-color: var(--border);
-    outline-color: color-mix(in srgb, var(--ring) 50%, transparent);
-  }
-
+/* Contained resets for Shiso-owned elements. Global Tailwind Preflight is
+   intentionally omitted so consumer component libraries and embedded demos
+   keep their own base rules, borders, and tokens in any stylesheet order. */
+@layer shiso.base {
   html,
   body {
-    font-family: var(--font-sans);
-    font-weight: var(--font-body-weight, 400);
-    color: var(--foreground);
-    background-color: var(--background);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
     scrollbar-gutter: stable;
     -webkit-font-smoothing: antialiased;
   }
 
-  img,
-  video,
-  svg {
+  :where(
+    [data-shiso-ui],
+    [data-shiso-ui] *,
+    [data-shiso-ui]::before,
+    [data-shiso-ui]::after,
+    [data-shiso-ui] *::before,
+    [data-shiso-ui] *::after
+  ) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid var(--shiso-border);
+    outline-color: color-mix(in srgb, var(--shiso-ring) 50%, transparent);
+  }
+
+  :where([data-shiso-ui] :is(h1, h2, h3, h4, h5, h6)) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  :where([data-shiso-ui] :is(ol, ul, menu)) {
+    list-style: none;
+  }
+
+  :where([data-shiso-ui] :is(img, video, svg)) {
     max-width: 100%;
     display: block;
   }
 
-  button {
+  :where([data-shiso-ui] :is(img, video)) {
+    height: auto;
+  }
+
+  :where([data-shiso-ui] :is(button, input, select, textarea)) {
     font: inherit;
     color: inherit;
-    background: none;
-    border: none;
+    background-color: transparent;
+    border-radius: 0;
+  }
+
+  :where([data-shiso-ui] button) {
     cursor: pointer;
   }
 
-  a,
-  a:active,
-  a:hover {
+  :where([data-shiso-ui] [hidden]:not([hidden="until-found"])) {
+    /* biome-ignore lint/complexity/noImportantStyles: hidden attribute must override utility display rules */
+    display: none !important;
+  }
+
+  :where(.docs-markdown, .docs-markdown *:not(:where(.not-prose, .not-prose *))) {
+    box-sizing: border-box;
+  }
+
+  :where(
+    .docs-markdown
+      :is(h1, h2, h3, h4, h5, h6, p, blockquote, figure, pre, hr):not(
+        :where(.not-prose, .not-prose *)
+      )
+  ) {
+    margin: 0;
+    padding: 0;
+  }
+
+  :where(.docs-markdown :is(img, video):not(:where(.not-prose, .not-prose *))) {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  :where(.docs-markdown svg:not(:where(.not-prose, .not-prose *))) {
+    max-width: 100%;
+    display: block;
+  }
+}
+
+/* Page canvas, Shiso UI surfaces (including portaled popups), and Markdown
+   content live in @layer components so they beat consumer @layer base resets
+   regardless of stylesheet order while yielding to @layer utilities and
+   unlayered consumer overrides. */
+@layer shiso.components {
+  :where(html, body) {
+    font-family: var(--shiso-font-sans);
+    font-weight: var(--shiso-font-body-weight, 400);
+    color: var(--shiso-foreground);
+    background-color: var(--shiso-background);
+  }
+
+  :where([data-shiso-ui]) {
+    font-family: var(--shiso-font-sans);
+    font-weight: var(--shiso-font-body-weight, 400);
+    color: var(--shiso-foreground);
+  }
+
+  :where([data-shiso-ui] a) {
     color: inherit;
     text-decoration: none;
   }
 
-  code,
-  pre {
-    font-family: var(--font-mono);
-  }
-}
-
-/* Markdown content */
-
-@layer components {
   /* Body copy is muted; headings, bold text, links, and inline code stay at
      full foreground brightness so they stand out against the running text. */
   .docs-markdown {
     margin-bottom: 2.5rem;
+    font-family: var(--shiso-font-sans);
+    font-weight: var(--shiso-font-body-weight, 400);
     font-size: 16px;
     line-height: 1.75;
-    color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+    color: color-mix(in srgb, var(--shiso-foreground) 40%, var(--shiso-muted-foreground));
   }
 
   [data-theme="dark"] .docs-markdown {
-    color: color-mix(in srgb, var(--foreground) 25%, var(--muted-foreground));
+    color: color-mix(in srgb, var(--shiso-foreground) 25%, var(--shiso-muted-foreground));
   }
 
   .docs-markdown > * + *:not(:where(.not-prose, .not-prose *)) {
@@ -104,20 +201,20 @@
   }
 
   .docs-markdown :where(h1, h2, h3, h4, h5, h6):not(:where(.not-prose, .not-prose *)) {
-    font-family: var(--font-heading);
-    font-weight: var(--font-heading-weight, 600);
+    font-family: var(--shiso-font-heading);
+    font-weight: var(--shiso-font-heading-weight, 600);
     letter-spacing: -0.02em;
     line-height: 1.25;
-    color: var(--foreground);
+    color: var(--shiso-foreground);
     scroll-margin-top: 1rem;
   }
 
   /* Permalink appended to every heading by rehype-autolink-headings.
-   Hidden until the heading is hovered, or the link itself is focused. */
+     Hidden until the heading is hovered, or the link itself is focused. */
   .docs-markdown .heading-anchor {
     margin-left: 0.4rem;
     font-weight: 400;
-    color: var(--muted-foreground);
+    color: var(--shiso-muted-foreground);
     text-decoration: none;
     opacity: 0;
     transition: opacity 0.12s ease;
@@ -163,12 +260,12 @@
   }
 
   .docs-markdown :where(strong, b):not(:where(.not-prose, .not-prose *)) {
-    color: var(--foreground);
+    color: var(--shiso-foreground);
     font-weight: 600;
   }
 
   .docs-markdown a:not(:where(.not-prose, .not-prose *)) {
-    color: var(--foreground);
+    color: var(--shiso-foreground);
     text-decoration: underline;
     text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
     text-underline-offset: 0.2em;
@@ -178,9 +275,13 @@
     text-decoration-color: currentColor;
   }
 
+  .docs-markdown :where(code, pre):not(:where(.not-prose, .not-prose *)) {
+    font-family: var(--shiso-font-mono);
+  }
+
   .docs-markdown code:not(pre code):not(:where(.not-prose, .not-prose *)) {
-    color: var(--foreground);
-    border-radius: var(--radius-sm);
+    color: var(--shiso-foreground);
+    border-radius: calc(var(--shiso-radius) * 0.6);
     background: color-mix(in srgb, currentColor 4%, transparent);
     padding: 0.1rem 0.3rem;
     font-size: 0.875em;
@@ -194,18 +295,18 @@
     font-size: 0.875rem;
     border-collapse: separate;
     border-spacing: 0;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border: 1px solid var(--shiso-border);
+    border-radius: var(--shiso-radius);
   }
 
   .docs-markdown th:not(:where(.not-prose, .not-prose *)) {
-    color: var(--foreground);
+    color: var(--shiso-foreground);
   }
 
   .docs-markdown th:not(:where(.not-prose, .not-prose *)),
   .docs-markdown td:not(:where(.not-prose, .not-prose *)) {
     border: none;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--shiso-border);
     padding: 0.6rem 0.75rem;
     text-align: left;
     vertical-align: top;
@@ -222,17 +323,17 @@
   }
 
   .docs-markdown th:not(:where(.not-prose, .not-prose *)) {
-    background: var(--card);
+    background: var(--shiso-card);
     font-weight: 600;
   }
 
   /* The header fill must follow the table's rounded top corners. */
   .docs-markdown th:first-child:not(:where(.not-prose, .not-prose *)) {
-    border-top-left-radius: calc(var(--radius-lg) - 1px);
+    border-top-left-radius: calc(var(--shiso-radius) - 1px);
   }
 
   .docs-markdown th:last-child:not(:where(.not-prose, .not-prose *)) {
-    border-top-right-radius: calc(var(--radius-lg) - 1px);
+    border-top-right-radius: calc(var(--shiso-radius) - 1px);
   }
 
   .docs-markdown tbody tr:last-child td:not(:where(.not-prose, .not-prose *)) {
@@ -244,19 +345,19 @@
   }
 
   .docs-markdown blockquote:not(:where(.not-prose, .not-prose *)) {
-    border-left: 3px solid var(--input);
+    border-left: 3px solid var(--shiso-input);
     padding-left: 1rem;
-    color: var(--muted-foreground);
+    color: var(--shiso-muted-foreground);
   }
 
   .docs-markdown hr:not(:where(.not-prose, .not-prose *)) {
     border: none;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--shiso-border);
     margin: 2rem 0;
   }
 }
 
-@layer components {
+@layer shiso.components {
   /* Shiki output: one inline-block per line so highlight and diff bands span the
      full scroll width. Line numbers and diff markers are pseudo-elements, which
      keeps them out of the copy button, text selection, and the search index. */
@@ -284,8 +385,8 @@
   }
 
   .code-block .line[data-highlighted] {
-    background: color-mix(in srgb, var(--primary) 10%, transparent);
-    box-shadow: inset 2px 0 var(--primary);
+    background: color-mix(in srgb, var(--shiso-primary) 10%, transparent);
+    box-shadow: inset 2px 0 var(--shiso-primary);
   }
 
   .code-block .line[data-diff="add"] {
@@ -304,7 +405,7 @@
     position: absolute;
     top: 0;
     left: 0.5rem;
-    color: var(--muted-foreground);
+    color: var(--shiso-muted-foreground);
     user-select: none;
   }
 
@@ -324,9 +425,9 @@
   .code-block[data-line-numbers] .line::before {
     content: counter(line);
     display: inline-block;
-    width: var(--code-gutter, 2ch);
+    width: var(--shiso-code-gutter, 2ch);
     margin-inline-end: 1rem;
-    color: var(--muted-foreground);
+    color: var(--shiso-muted-foreground);
     text-align: right;
     user-select: none;
   }

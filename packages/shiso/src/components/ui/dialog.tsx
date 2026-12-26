@@ -25,8 +25,9 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) 
   return (
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
+      data-shiso-ui=""
       className={cn(
-        'fixed inset-0 isolate z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0',
+        'shiso:fixed shiso:inset-0 shiso:isolate shiso:z-50 shiso:bg-black/10 shiso:duration-100 shiso:supports-backdrop-filter:backdrop-blur-xs shiso:data-open:animate-in shiso:data-open:fade-in-0 shiso:data-closed:animate-out shiso:data-closed:fade-out-0',
         className,
       )}
       {...props}
@@ -50,8 +51,9 @@ function DialogContent({
       <DialogOverlay className={overlayClassName} />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
+        data-shiso-ui=""
         className={cn(
-          'fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+          'shiso:fixed shiso:top-1/2 shiso:left-1/2 shiso:z-50 shiso:grid shiso:w-full shiso:max-w-[calc(100%-2rem)] shiso:-translate-x-1/2 shiso:-translate-y-1/2 shiso:gap-4 shiso:rounded-xl shiso:bg-popover shiso:p-4 shiso:text-sm shiso:text-foreground shiso:ring-1 shiso:ring-foreground/10 shiso:duration-100 shiso:outline-none shiso:sm:max-w-sm shiso:data-open:animate-in shiso:data-open:fade-in-0 shiso:data-open:zoom-in-95 shiso:data-closed:animate-out shiso:data-closed:fade-out-0 shiso:data-closed:zoom-out-95',
           className,
         )}
         {...props}
@@ -60,10 +62,16 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            render={<Button variant="ghost" className="absolute top-2 right-2" size="icon-sm" />}
+            render={
+              <Button
+                variant="ghost"
+                className="shiso:absolute shiso:top-2 shiso:right-2"
+                size="icon-sm"
+              />
+            }
           >
             <XIcon />
-            <span className="sr-only">{labels.close}</span>
+            <span className="shiso:sr-only">{labels.close}</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Popup>
@@ -73,7 +81,11 @@ function DialogContent({
 
 function DialogHeader({ className, ...props }: React.ComponentProps<'div'>) {
   return (
-    <div data-slot="dialog-header" className={cn('flex flex-col gap-2', className)} {...props} />
+    <div
+      data-slot="dialog-header"
+      className={cn('shiso:flex shiso:flex-col shiso:gap-2', className)}
+      {...props}
+    />
   );
 }
 
@@ -90,7 +102,7 @@ function DialogFooter({
     <div
       data-slot="dialog-footer"
       className={cn(
-        '-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 sm:flex-row sm:justify-end',
+        'shiso:-mx-4 shiso:-mb-4 shiso:flex shiso:flex-col-reverse shiso:gap-2 shiso:rounded-b-xl shiso:border-t shiso:border-border shiso:bg-muted/50 shiso:p-4 shiso:sm:flex-row shiso:sm:justify-end',
         className,
       )}
       {...props}
@@ -109,7 +121,7 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn('text-base leading-none font-medium', className)}
+      className={cn('shiso:text-base shiso:leading-none shiso:font-medium', className)}
       {...props}
     />
   );
@@ -120,7 +132,7 @@ function DialogDescription({ className, ...props }: DialogPrimitive.Description.
     <DialogPrimitive.Description
       data-slot="dialog-description"
       className={cn(
-        'text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground',
+        'shiso:text-sm shiso:text-muted-foreground shiso:*:[a]:underline shiso:*:[a]:underline-offset-3 shiso:*:[a]:hover:text-foreground',
         className,
       )}
       {...props}

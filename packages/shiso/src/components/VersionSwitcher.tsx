@@ -33,14 +33,14 @@ export function VersionSwitcher() {
         render={
           <Button
             variant="outline"
-            className="h-auto gap-1.5 rounded-md bg-card px-2.5 py-1.5 text-sm font-medium text-foreground"
+            className="shiso:h-auto shiso:gap-1.5 shiso:rounded-md shiso:bg-card shiso:px-2.5 shiso:py-1.5 shiso:text-sm shiso:font-medium shiso:text-foreground"
           />
         }
       >
         {current.version}
-        <ChevronRight className="size-3.5 rotate-90 text-muted-foreground" />
+        <ChevronRight className="shiso:size-3.5 shiso:rotate-90 shiso:text-muted-foreground" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="min-w-32">
+      <DropdownMenuContent align="start" className="shiso:min-w-32">
         {options.map(scope => (
           <DropdownMenuItem
             key={scope.id}
@@ -50,8 +50,8 @@ export function VersionSwitcher() {
               }
             }}
           >
-            <span className="grow">{scope.version}</span>
-            {scope.id === current.id ? <Check className="size-3.5" /> : null}
+            <span className="shiso:grow">{scope.version}</span>
+            {scope.id === current.id ? <Check className="shiso:size-3.5" /> : null}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

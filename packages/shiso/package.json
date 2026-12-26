@@ -24,6 +24,7 @@
       "default": "./dist/search.js"
     },
     "./styles.css": "./src/styles/global.css",
+    "./compat.css": "./src/styles/compat.css",
     "./schema": "./docs.schema.json",
     "./docs.schema.json": "./docs.schema.json",
     "./package.json": "./package.json"

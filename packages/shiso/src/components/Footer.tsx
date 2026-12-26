@@ -17,22 +17,27 @@ export function Footer({
   const { socials, links: columns, attribution } = footer;
 
   return (
-    <footer className={`mt-8 border-border border-t py-8 text-muted-foreground ${className}`}>
+    <footer
+      data-shiso-ui=""
+      className={`shiso:mt-8 shiso:border-border shiso:border-t shiso:py-8 shiso:text-muted-foreground ${className}`}
+    >
       {columns.length > 0 && (
-        <div className="mb-8 grid grid-cols-[repeat(auto-fit,minmax(10rem,max-content))] gap-x-16 gap-y-8">
+        <div className="shiso:mb-8 shiso:grid shiso:grid-cols-[repeat(auto-fit,minmax(10rem,max-content))] shiso:gap-x-16 shiso:gap-y-8">
           {columns.map((column, index) => (
             <div key={column.header || index}>
               {column.header && (
-                <div className="mb-3 text-sm font-semibold text-foreground">{column.header}</div>
+                <div className="shiso:mb-3 shiso:text-sm shiso:font-semibold shiso:text-foreground">
+                  {column.header}
+                </div>
               )}
-              <ul className="m-0 flex list-none flex-col gap-2 p-0">
+              <ul className="shiso:m-0 shiso:flex shiso:list-none shiso:flex-col shiso:gap-2 shiso:p-0">
                 {column.items.map(item => (
                   <li key={item.href}>
                     <a
                       href={item.href}
                       target={item.target}
                       rel={item.target === '_blank' ? 'noreferrer' : undefined}
-                      className="text-sm text-muted-foreground hover:text-foreground"
+                      className="shiso:text-sm shiso:text-muted-foreground shiso:hover:text-foreground"
                     >
                       {item.label}
                     </a>
@@ -44,13 +49,13 @@ export function Footer({
         </div>
       )}
       {attribution || socials.length > 0 ? (
-        <div className="flex items-center justify-between gap-4">
+        <div className="shiso:flex shiso:items-center shiso:justify-between shiso:gap-4">
           {attribution === true ? (
             <a
               href="https://shiso.umami.is?ref=docs-footer"
-              className="text-sm hover:text-foreground"
+              className="shiso:text-sm shiso:hover:text-foreground"
             >
-              {labels.poweredBy} <span className="font-bold">shiso</span>
+              {labels.poweredBy} <span className="shiso:font-bold">shiso</span>
             </a>
           ) : attribution ? (
             attribution.href ? (
@@ -58,18 +63,18 @@ export function Footer({
                 href={attribution.href}
                 target={attribution.target}
                 rel={attribution.target === '_blank' ? 'noreferrer' : undefined}
-                className="text-sm hover:text-foreground"
+                className="shiso:text-sm shiso:hover:text-foreground"
               >
                 {attribution.label}
               </a>
             ) : (
-              <span className="text-sm">{attribution.label}</span>
+              <span className="shiso:text-sm">{attribution.label}</span>
             )
           ) : (
             <span />
           )}
           {socials.length > 0 && (
-            <div className="flex items-center gap-1">
+            <div className="shiso:flex shiso:items-center shiso:gap-1">
               {socials.map(link => {
                 const iconOnly = !link.label;
 
@@ -79,7 +84,7 @@ export function Footer({
                     href={link.href}
                     target={link.target}
                     rel={link.target === '_blank' ? 'noreferrer' : undefined}
-                    className={`inline-flex min-h-8 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground ${iconOnly ? 'size-8' : 'gap-1.5 px-2'}`}
+                    className={`shiso:inline-flex shiso:min-h-8 shiso:items-center shiso:justify-center shiso:rounded-md shiso:text-muted-foreground shiso:hover:bg-accent shiso:hover:text-accent-foreground ${iconOnly ? 'shiso:size-8' : 'shiso:gap-1.5 shiso:px-2'}`}
                     aria-label={iconOnly ? link.ariaLabel || link.icon || link.href : undefined}
                   >
                     <ConfiguredIcon icon={link.icon} />

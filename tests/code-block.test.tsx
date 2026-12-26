@@ -15,7 +15,7 @@ describe('CodeBlock', () => {
     expect(html).not.toContain('data-slot="code-block-header"');
     expect(html).toContain('data-language="ts"');
     expect(html).toContain('counter-reset:line 0');
-    expect(html).toContain('--code-gutter:1ch');
+    expect(html).toContain('--shiso-code-gutter:1ch');
     expect(html).toContain('aria-label="Copy code"');
   });
 
@@ -36,7 +36,7 @@ describe('CodeBlock', () => {
     expect(html).toContain('>app.ts</div>');
     expect(html).toContain('data-line-numbers="true"');
     expect(html).toContain('counter-reset:line 9');
-    expect(html).toContain('--code-gutter:2ch');
+    expect(html).toContain('--shiso-code-gutter:2ch');
     expect(html).not.toContain('data-title=');
   });
 });

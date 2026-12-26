@@ -66,16 +66,16 @@ export function TopNav({ docs, label }: { docs: NormalizedDocsConfig; label: str
   const selected = page?.tabId || matchedTabId || fallbackTabId;
   const tabClass = (tab: DocsTab) =>
     cn(
-      'flex h-full items-center gap-1 whitespace-nowrap border-transparent border-b-2 font-medium',
+      'shiso:flex shiso:h-full shiso:items-center shiso:gap-1 shiso:whitespace-nowrap shiso:border-transparent shiso:border-b-2 shiso:font-medium',
       {
-        'border-b-primary text-foreground': tab.id === selected,
-        'text-muted-foreground hover:text-foreground': tab.id !== selected,
+        'shiso:border-b-primary shiso:text-foreground': tab.id === selected,
+        'shiso:text-muted-foreground shiso:hover:text-foreground': tab.id !== selected,
       },
     );
 
   return (
     <nav
-      className="hidden h-[calc(100%+1px)] max-w-screen self-start items-center gap-7 overflow-x-auto text-sm [scrollbar-width:none] lg:flex [&::-webkit-scrollbar]:hidden"
+      className="shiso:hidden shiso:h-[calc(100%+1px)] shiso:max-w-screen shiso:self-start shiso:items-center shiso:gap-7 shiso:overflow-x-auto shiso:text-sm shiso:[scrollbar-width:none] shiso:lg:flex shiso:[&::-webkit-scrollbar]:hidden"
       aria-label={label}
     >
       {tabs.map(tab => {
@@ -87,9 +87,9 @@ export function TopNav({ docs, label }: { docs: NormalizedDocsConfig; label: str
               <DropdownMenuTrigger render={<button type="button" className={tabClass(tab)} />}>
                 <ConfiguredIcon icon={tab.icon} />
                 {tab.label}
-                <ChevronRight className="size-3.5 rotate-90" />
+                <ChevronRight className="shiso:size-3.5 shiso:rotate-90" />
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="min-w-48">
+              <DropdownMenuContent align="start" className="shiso:min-w-48">
                 {menuLinks.map(item => (
                   <DropdownMenuItem
                     key={item.href}

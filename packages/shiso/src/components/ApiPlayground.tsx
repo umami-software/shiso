@@ -30,7 +30,7 @@ interface PlaygroundResponse {
 }
 
 const inputClass =
-  'h-8 w-full min-w-0 rounded-md border border-border bg-background px-2.5 font-mono text-foreground text-sm placeholder:text-muted-foreground focus-visible:border-ring focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50';
+  'shiso:h-8 shiso:w-full shiso:min-w-0 shiso:rounded-md shiso:border shiso:border-border shiso:bg-background shiso:px-2.5 shiso:font-mono shiso:text-foreground shiso:text-sm shiso:placeholder:text-muted-foreground shiso:focus-visible:border-ring shiso:focus-visible:outline-none shiso:focus-visible:ring-3 shiso:focus-visible:ring-ring/50';
 
 function isBasic(scheme: SecurityScheme): boolean {
   return scheme.type === 'http' && scheme.scheme === 'basic';
@@ -146,13 +146,16 @@ function Field({
 }) {
   const labels = useLabels();
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-1 sm:grid-cols-[minmax(8rem,30%)_minmax(0,1fr)] sm:items-center sm:gap-3">
-      <label htmlFor={id} className="flex flex-wrap items-baseline gap-1.5 text-sm">
-        <span className="font-mono text-foreground">{label}</span>
+    <div className="shiso:grid shiso:grid-cols-[minmax(0,1fr)] shiso:gap-1 shiso:sm:grid-cols-[minmax(8rem,30%)_minmax(0,1fr)] shiso:sm:items-center shiso:sm:gap-3">
+      <label
+        htmlFor={id}
+        className="shiso:flex shiso:flex-wrap shiso:items-baseline shiso:gap-1.5 shiso:text-sm"
+      >
+        <span className="shiso:font-mono shiso:text-foreground">{label}</span>
         {required ? (
-          <span className="text-destructive text-xs">{labels.fieldRequired}</span>
+          <span className="shiso:text-destructive shiso:text-xs">{labels.fieldRequired}</span>
         ) : hint ? (
-          <span className="text-muted-foreground text-xs">{hint}</span>
+          <span className="shiso:text-muted-foreground shiso:text-xs">{hint}</span>
         ) : null}
       </label>
       {children}
@@ -307,23 +310,24 @@ export function ApiPlayground({ operation, proxy }: ApiPlaygroundProps) {
   return (
     <form
       onSubmit={send}
-      className="not-prose my-4 flex flex-col gap-5 rounded-lg border border-border bg-card p-4 text-sm"
+      className="not-prose shiso:my-4 shiso:flex shiso:flex-col shiso:gap-5 shiso:rounded-lg shiso:border shiso:border-border shiso:bg-card shiso:p-4 shiso:text-sm"
       data-slot="api-playground"
+      data-shiso-ui=""
       data-pagefind-ignore
       aria-busy={status === 'pending'}
     >
-      <div className="flex flex-col gap-2">
-        <label htmlFor={`${idPrefix}-server`} className="text-muted-foreground text-xs">
+      <div className="shiso:flex shiso:flex-col shiso:gap-2">
+        <label htmlFor={`${idPrefix}-server`} className="shiso:text-muted-foreground shiso:text-xs">
           {labels.apiServer}
         </label>
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge color={methodColor(operation.method)} size="sm" className="font-mono">
+        <div className="shiso:flex shiso:flex-wrap shiso:items-center shiso:gap-2">
+          <Badge color={methodColor(operation.method)} size="sm" className="shiso:font-mono">
             {operation.method}
           </Badge>
           <input
             id={`${idPrefix}-server`}
             type="text"
-            className={cn(inputClass, 'flex-1 basis-48')}
+            className={cn(inputClass, 'shiso:flex-1 shiso:basis-48')}
             value={server}
             list={operation.servers.length > 1 ? serverListId : undefined}
             autoComplete="off"
@@ -339,13 +343,15 @@ export function ApiPlayground({ operation, proxy }: ApiPlaygroundProps) {
               ))}
             </datalist>
           )}
-          <code className="font-mono text-muted-foreground">{operation.path}</code>
+          <code className="shiso:font-mono shiso:text-muted-foreground">{operation.path}</code>
         </div>
       </div>
 
       {operation.security.length > 0 && (
-        <fieldset className="flex flex-col gap-3">
-          <legend className="mb-2 text-muted-foreground text-xs">{labels.apiAuthorization}</legend>
+        <fieldset className="shiso:flex shiso:flex-col shiso:gap-3">
+          <legend className="shiso:mb-2 shiso:text-muted-foreground shiso:text-xs">
+            {labels.apiAuthorization}
+          </legend>
           {operation.security.map(scheme => {
             const value = auth[scheme.name];
             const fieldId = `${idPrefix}-auth-${scheme.name}`;
@@ -353,7 +359,7 @@ export function ApiPlayground({ operation, proxy }: ApiPlaygroundProps) {
               const basic =
                 value && typeof value === 'object' ? value : { username: '', password: '' };
               return (
-                <div key={scheme.name} className="flex flex-col gap-2">
+                <div key={scheme.name} className="shiso:flex shiso:flex-col shiso:gap-2">
                   <Field id={`${fieldId}-user`} label={labels.apiUsername} hint={scheme.name}>
                     <input
                       id={`${fieldId}-user`}
@@ -400,13 +406,17 @@ export function ApiPlayground({ operation, proxy }: ApiPlaygroundProps) {
               </Field>
             );
           })}
-          <p className="m-0 text-muted-foreground text-xs">{labels.apiCredentialsStored}</p>
+          <p className="shiso:m-0 shiso:text-muted-foreground shiso:text-xs">
+            {labels.apiCredentialsStored}
+          </p>
         </fieldset>
       )}
 
       {parameterGroups.map(group => (
-        <fieldset key={group.location} className="flex flex-col gap-3">
-          <legend className="mb-2 text-muted-foreground text-xs">{group.name}</legend>
+        <fieldset key={group.location} className="shiso:flex shiso:flex-col shiso:gap-3">
+          <legend className="shiso:mb-2 shiso:text-muted-foreground shiso:text-xs">
+            {group.name}
+          </legend>
           {group.nodes.map(node => {
             const name = node.name as string;
             const fieldId = `${idPrefix}-${group.location}-${name}`;
@@ -431,21 +441,26 @@ export function ApiPlayground({ operation, proxy }: ApiPlaygroundProps) {
       ))}
 
       {operation.parameters.cookie.length > 0 && (
-        <p className="m-0 text-muted-foreground text-xs">{labels.apiCookiesUnsupported}</p>
+        <p className="shiso:m-0 shiso:text-muted-foreground shiso:text-xs">
+          {labels.apiCookiesUnsupported}
+        </p>
       )}
 
       {hasBody && (
-        <div className="flex flex-col gap-2">
+        <div className="shiso:flex shiso:flex-col shiso:gap-2">
           <label
             htmlFor={`${idPrefix}-body`}
-            className="flex items-baseline gap-2 text-muted-foreground text-xs"
+            className="shiso:flex shiso:items-baseline shiso:gap-2 shiso:text-muted-foreground shiso:text-xs"
           >
             {labels.apiBody}
-            <span className="font-mono">{operation.requestBody?.contentType}</span>
+            <span className="shiso:font-mono">{operation.requestBody?.contentType}</span>
           </label>
           <textarea
             id={`${idPrefix}-body`}
-            className={cn(inputClass, 'h-auto min-h-32 resize-y py-2 leading-relaxed')}
+            className={cn(
+              inputClass,
+              'shiso:h-auto shiso:min-h-32 shiso:resize-y shiso:py-2 shiso:leading-relaxed',
+            )}
             value={body}
             spellCheck={false}
             onChange={event => setBody(event.target.value)}
@@ -453,7 +468,7 @@ export function ApiPlayground({ operation, proxy }: ApiPlaygroundProps) {
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="shiso:flex shiso:flex-wrap shiso:items-center shiso:gap-2">
         <Button type="submit" disabled={status === 'pending'}>
           {status === 'pending' ? labels.apiSending : labels.apiSend}
         </Button>
@@ -468,35 +483,35 @@ export function ApiPlayground({ operation, proxy }: ApiPlaygroundProps) {
         <CodeBlock
           data-language="bash"
           data-line-count={String(preview.split('\n').length)}
-          className="text-xs"
+          className="shiso:text-xs"
         >
           <code className="language-bash">{preview}</code>
         </CodeBlock>
       </Expandable>
 
-      <div className="flex flex-col gap-2" role="status" aria-live="polite">
-        <div className="text-muted-foreground text-xs">{labels.apiResponse}</div>
-        {status === 'error' && error && <p className="m-0 text-destructive">{error}</p>}
+      <div className="shiso:flex shiso:flex-col shiso:gap-2" role="status" aria-live="polite">
+        <div className="shiso:text-muted-foreground shiso:text-xs">{labels.apiResponse}</div>
+        {status === 'error' && error && <p className="shiso:m-0 shiso:text-destructive">{error}</p>}
         {response ? (
           <>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="shiso:flex shiso:flex-wrap shiso:items-center shiso:gap-2">
               <Badge color={statusColor(String(response.status))} size="sm">
                 {response.status}
               </Badge>
               {response.statusText && (
-                <span className="text-muted-foreground">{response.statusText}</span>
+                <span className="shiso:text-muted-foreground">{response.statusText}</span>
               )}
-              <span className="text-muted-foreground text-xs">
+              <span className="shiso:text-muted-foreground shiso:text-xs">
                 {labels.apiElapsed.replace('{ms}', () => String(response.elapsed))}
               </span>
             </div>
             {response.headers.length > 0 && (
               <Expandable title={labels.apiResponseHeaders}>
-                <dl className="m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 font-mono text-xs">
+                <dl className="shiso:m-0 shiso:grid shiso:grid-cols-[auto_minmax(0,1fr)] shiso:gap-x-3 shiso:gap-y-1 shiso:font-mono shiso:text-xs">
                   {response.headers.map(([key, value]) => (
-                    <div key={key} className="contents">
-                      <dt className="text-muted-foreground">{key}</dt>
-                      <dd className="m-0 break-all text-foreground">{value}</dd>
+                    <div key={key} className="shiso:contents">
+                      <dt className="shiso:text-muted-foreground">{key}</dt>
+                      <dd className="shiso:m-0 shiso:break-all shiso:text-foreground">{value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -506,7 +521,7 @@ export function ApiPlayground({ operation, proxy }: ApiPlaygroundProps) {
               data-language={response.json ? 'json' : 'text'}
               data-title={labels.apiResponseBody}
               data-line-count={String(response.body.split('\n').length)}
-              className="text-xs"
+              className="shiso:text-xs"
             >
               <code className={response.json ? 'language-json' : 'language-text'}>
                 {response.body || ' '}
@@ -514,7 +529,9 @@ export function ApiPlayground({ operation, proxy }: ApiPlaygroundProps) {
             </CodeBlock>
           </>
         ) : (
-          status !== 'error' && <p className="m-0 text-muted-foreground">{labels.apiNoResponse}</p>
+          status !== 'error' && (
+            <p className="shiso:m-0 shiso:text-muted-foreground">{labels.apiNoResponse}</p>
+          )
         )}
       </div>
     </form>

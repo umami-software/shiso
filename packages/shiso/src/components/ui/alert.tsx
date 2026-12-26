@@ -4,13 +4,13 @@ import type * as React from 'react';
 import { cn } from '@/lib/utils';
 
 const alertVariants = cva(
-  "group/alert relative grid w-full gap-0.5 rounded-lg border px-2.5 py-2 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4",
+  "shiso:group/alert shiso:relative shiso:grid shiso:w-full shiso:gap-0.5 shiso:rounded-lg shiso:border shiso:border-border shiso:px-2.5 shiso:py-2 shiso:text-left shiso:text-sm shiso:has-data-[slot=alert-action]:relative shiso:has-data-[slot=alert-action]:pr-18 shiso:has-[>svg]:grid-cols-[auto_1fr] shiso:has-[>svg]:gap-x-2 shiso:*:[svg]:row-span-2 shiso:*:[svg]:translate-y-0.5 shiso:*:[svg]:text-current shiso:*:[svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: 'bg-card text-card-foreground',
+        default: 'shiso:bg-card shiso:text-foreground',
         destructive:
-          'bg-card text-destructive *:data-[slot=alert-description]:text-destructive/90 *:[svg]:text-current',
+          'shiso:bg-card shiso:text-destructive shiso:*:data-[slot=alert-description]:text-destructive/90 shiso:*:[svg]:text-current',
       },
     },
     defaultVariants: {
@@ -39,7 +39,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="alert-title"
       className={cn(
-        'font-medium group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground',
+        'shiso:font-medium shiso:group-has-[>svg]/alert:col-start-2 shiso:[&_a]:underline shiso:[&_a]:underline-offset-3 shiso:[&_a]:hover:text-foreground',
         className,
       )}
       {...props}
@@ -52,7 +52,7 @@ function AlertDescription({ className, ...props }: React.ComponentProps<'div'>) 
     <div
       data-slot="alert-description"
       className={cn(
-        'text-sm text-balance text-muted-foreground md:text-pretty [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4',
+        'shiso:text-sm shiso:text-balance shiso:text-muted-foreground shiso:md:text-pretty shiso:[&_a]:underline shiso:[&_a]:underline-offset-3 shiso:[&_a]:hover:text-foreground shiso:[&_p:not(:last-child)]:mb-4',
         className,
       )}
       {...props}
@@ -62,7 +62,11 @@ function AlertDescription({ className, ...props }: React.ComponentProps<'div'>) 
 
 function AlertAction({ className, ...props }: React.ComponentProps<'div'>) {
   return (
-    <div data-slot="alert-action" className={cn('absolute top-2 right-2', className)} {...props} />
+    <div
+      data-slot="alert-action"
+      className={cn('shiso:absolute shiso:top-2 shiso:right-2', className)}
+      {...props}
+    />
   );
 }
 

@@ -80,12 +80,12 @@ export function Tabs({ children, group }: TabsProps) {
   }
 
   if (tabs.length === 1) {
-    return <div className="my-4">{tabs[0].content}</div>;
+    return <div className="shiso:my-4">{tabs[0].content}</div>;
   }
 
   return (
     <TabsPrimitive
-      className="my-4 gap-0"
+      className="shiso:my-4 shiso:gap-0"
       value={selectedKey}
       onValueChange={value => {
         if (typeof value === 'string') {
@@ -95,21 +95,21 @@ export function Tabs({ children, group }: TabsProps) {
     >
       <TabsList
         variant="line"
-        className="w-full justify-start gap-5 overflow-x-auto overflow-y-hidden p-0 shadow-[inset_0_-1px_0_var(--border)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="shiso:w-full shiso:justify-start shiso:gap-5 shiso:overflow-x-auto shiso:overflow-y-hidden shiso:p-0 shiso:shadow-[inset_0_-1px_0_var(--shiso-border)] shiso:[scrollbar-width:none] shiso:[&::-webkit-scrollbar]:hidden"
         aria-label={labels.contentTabs}
       >
         {tabs.map(tab => (
           <TabsTrigger
             key={tab.id}
             value={tab.id}
-            className="flex-none px-0 text-muted-foreground after:bg-primary data-active:text-foreground"
+            className="shiso:flex-none shiso:px-0 shiso:text-muted-foreground shiso:after:bg-primary shiso:data-active:text-foreground"
           >
             {tab.title}
           </TabsTrigger>
         ))}
       </TabsList>
       {tabs.map(tab => (
-        <TabsContent key={tab.id} value={tab.id} className="pt-4 text-base">
+        <TabsContent key={tab.id} value={tab.id} className="shiso:pt-4 shiso:text-base">
           {tab.content}
         </TabsContent>
       ))}

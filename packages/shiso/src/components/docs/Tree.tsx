@@ -331,6 +331,7 @@ function TreeRoot({ children, style, className }: TreeProps) {
     // biome-ignore lint/a11y/noStaticElementInteractions: key handling for the tree widget lives on its root
     <div
       ref={rootRef}
+      data-shiso-ui=""
       style={style}
       className={`${styles.tree} ${className || ''}`}
       onKeyDown={onKeyDown}

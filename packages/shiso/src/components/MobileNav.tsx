@@ -37,22 +37,22 @@ export function MobileNav({ site }: { site: SiteModel }) {
           <Button
             variant="ghost"
             size="icon"
-            className="-ml-2 text-foreground hover:bg-accent lg:hidden"
+            className="shiso:-ml-2 shiso:text-foreground shiso:hover:bg-accent shiso:hover:text-accent-foreground shiso:lg:hidden"
             aria-label={site.labels.menu}
           />
         }
       >
-        <Menu className="size-4" />
+        <Menu className="shiso:size-4" />
       </SheetTrigger>
       <SheetContent
         side="left"
         // Same `data-[side=left]` variant as the sheet's default 3/4 width so
         // these replace it: 320px, or the full screen on narrower devices.
-        className="gap-0 overflow-hidden bg-background p-4 data-[side=left]:w-80 data-[side=left]:max-w-full"
+        className="shiso:gap-0 shiso:overflow-hidden shiso:bg-background shiso:p-4 shiso:data-[side=left]:w-80 shiso:data-[side=left]:max-w-full"
       >
-        <SheetTitle className="sr-only">{site.labels.documentationNavigation}</SheetTitle>
-        <div className="flex min-h-0 flex-1 flex-col pt-8">
-          <div className="flex items-center gap-2 pb-4">
+        <SheetTitle className="shiso:sr-only">{site.labels.documentationNavigation}</SheetTitle>
+        <div className="shiso:flex shiso:min-h-0 shiso:flex-1 shiso:flex-col shiso:pt-8">
+          <div className="shiso:flex shiso:items-center shiso:gap-2 shiso:pb-4">
             <VersionSwitcher />
             <LanguageSwitcher />
           </div>

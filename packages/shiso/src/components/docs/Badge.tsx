@@ -34,69 +34,72 @@ export interface BadgeProps {
 
 const colorClasses: Record<BadgeColor | 'primary', { filled: string; stroke: string }> = {
   gray: {
-    filled: 'border-transparent bg-muted text-muted-foreground',
-    stroke: 'border-border bg-transparent text-muted-foreground',
+    filled: 'shiso:border-transparent shiso:bg-muted shiso:text-muted-foreground',
+    stroke: 'shiso:border-border shiso:bg-transparent shiso:text-muted-foreground',
   },
   blue: {
-    filled: 'border-transparent bg-blue-100 text-blue-800 dark:bg-blue-400/15 dark:text-blue-300',
+    filled:
+      'shiso:border-transparent shiso:bg-blue-100 shiso:text-blue-800 shiso:dark:bg-blue-400/15 shiso:dark:text-blue-300',
     stroke:
-      'border-blue-300 bg-transparent text-blue-700 dark:border-blue-400/50 dark:text-blue-300',
+      'shiso:border-blue-300 shiso:bg-transparent shiso:text-blue-700 shiso:dark:border-blue-400/50 shiso:dark:text-blue-300',
   },
   green: {
     filled:
-      'border-transparent bg-green-100 text-green-800 dark:bg-green-400/15 dark:text-green-300',
+      'shiso:border-transparent shiso:bg-green-100 shiso:text-green-800 shiso:dark:bg-green-400/15 shiso:dark:text-green-300',
     stroke:
-      'border-green-300 bg-transparent text-green-700 dark:border-green-400/50 dark:text-green-300',
+      'shiso:border-green-300 shiso:bg-transparent shiso:text-green-700 shiso:dark:border-green-400/50 shiso:dark:text-green-300',
   },
   yellow: {
     filled:
-      'border-transparent bg-yellow-100 text-yellow-800 dark:bg-yellow-400/15 dark:text-yellow-300',
+      'shiso:border-transparent shiso:bg-yellow-100 shiso:text-yellow-800 shiso:dark:bg-yellow-400/15 shiso:dark:text-yellow-300',
     stroke:
-      'border-yellow-300 bg-transparent text-yellow-700 dark:border-yellow-400/50 dark:text-yellow-300',
+      'shiso:border-yellow-300 shiso:bg-transparent shiso:text-yellow-700 shiso:dark:border-yellow-400/50 shiso:dark:text-yellow-300',
   },
   orange: {
     filled:
-      'border-transparent bg-orange-100 text-orange-800 dark:bg-orange-400/15 dark:text-orange-300',
+      'shiso:border-transparent shiso:bg-orange-100 shiso:text-orange-800 shiso:dark:bg-orange-400/15 shiso:dark:text-orange-300',
     stroke:
-      'border-orange-300 bg-transparent text-orange-700 dark:border-orange-400/50 dark:text-orange-300',
+      'shiso:border-orange-300 shiso:bg-transparent shiso:text-orange-700 shiso:dark:border-orange-400/50 shiso:dark:text-orange-300',
   },
   red: {
-    filled: 'border-transparent bg-red-100 text-red-800 dark:bg-red-400/15 dark:text-red-300',
-    stroke: 'border-red-300 bg-transparent text-red-700 dark:border-red-400/50 dark:text-red-300',
+    filled:
+      'shiso:border-transparent shiso:bg-red-100 shiso:text-red-800 shiso:dark:bg-red-400/15 shiso:dark:text-red-300',
+    stroke:
+      'shiso:border-red-300 shiso:bg-transparent shiso:text-red-700 shiso:dark:border-red-400/50 shiso:dark:text-red-300',
   },
   purple: {
     filled:
-      'border-transparent bg-purple-100 text-purple-800 dark:bg-purple-400/15 dark:text-purple-300',
+      'shiso:border-transparent shiso:bg-purple-100 shiso:text-purple-800 shiso:dark:bg-purple-400/15 shiso:dark:text-purple-300',
     stroke:
-      'border-purple-300 bg-transparent text-purple-700 dark:border-purple-400/50 dark:text-purple-300',
+      'shiso:border-purple-300 shiso:bg-transparent shiso:text-purple-700 shiso:dark:border-purple-400/50 shiso:dark:text-purple-300',
   },
   white: {
-    filled: 'border-border bg-white text-zinc-900',
-    stroke: 'border-white bg-transparent text-foreground dark:text-white',
+    filled: 'shiso:border-border shiso:bg-white shiso:text-zinc-900',
+    stroke: 'shiso:border-white shiso:bg-transparent shiso:text-foreground shiso:dark:text-white',
   },
   surface: {
-    filled: 'border-border bg-background text-foreground',
-    stroke: 'border-border bg-transparent text-foreground',
+    filled: 'shiso:border-border shiso:bg-background shiso:text-foreground',
+    stroke: 'shiso:border-border shiso:bg-transparent shiso:text-foreground',
   },
   'white-destructive': {
-    filled: 'border-border bg-white text-destructive',
-    stroke: 'border-white bg-transparent text-destructive',
+    filled: 'shiso:border-border shiso:bg-white shiso:text-destructive',
+    stroke: 'shiso:border-white shiso:bg-transparent shiso:text-destructive',
   },
   'surface-destructive': {
-    filled: 'border-destructive/30 bg-background text-destructive',
-    stroke: 'border-destructive/50 bg-transparent text-destructive',
+    filled: 'shiso:border-destructive/30 shiso:bg-background shiso:text-destructive',
+    stroke: 'shiso:border-destructive/50 shiso:bg-transparent shiso:text-destructive',
   },
   primary: {
-    filled: 'border-transparent bg-primary/10 text-primary',
-    stroke: 'border-primary/50 bg-transparent text-primary',
+    filled: 'shiso:border-transparent shiso:bg-primary/10 shiso:text-primary',
+    stroke: 'shiso:border-primary/50 shiso:bg-transparent shiso:text-primary',
   },
 };
 
 const sizeClasses: Record<BadgeSize, string> = {
-  xs: 'gap-1 px-1.5 py-0 text-[0.625rem] leading-4',
-  sm: 'gap-1 px-2 py-0.5 text-xs leading-4',
-  md: 'gap-1.5 px-2.5 py-0.5 text-sm leading-5',
-  lg: 'gap-1.5 px-3 py-1 text-base leading-5',
+  xs: 'shiso:gap-1 shiso:px-1.5 shiso:py-0 shiso:text-[0.625rem] shiso:leading-4',
+  sm: 'shiso:gap-1 shiso:px-2 shiso:py-0.5 shiso:text-xs shiso:leading-4',
+  md: 'shiso:gap-1.5 shiso:px-2.5 shiso:py-0.5 shiso:text-sm shiso:leading-5',
+  lg: 'shiso:gap-1.5 shiso:px-3 shiso:py-1 shiso:text-base shiso:leading-5',
 };
 
 const iconSizes: Record<BadgeSize, number> = {
@@ -127,7 +130,7 @@ function BadgeIcon({ icon, size }: { icon: ReactNode; size: number }) {
 
   return (
     <span
-      className="inline-flex shrink-0 items-center justify-center [&>img]:size-full [&>svg]:size-full"
+      className="shiso:inline-flex shiso:shrink-0 shiso:items-center shiso:justify-center shiso:[&>img]:size-full shiso:[&>svg]:size-full"
       style={{ width: size, height: size }}
       aria-hidden="true"
     >
@@ -154,11 +157,11 @@ export function Badge({
     <BadgePrimitive
       variant="secondary"
       className={cn(
-        'h-auto justify-start overflow-visible whitespace-normal border align-middle transition-none',
+        'shiso:h-auto shiso:justify-start shiso:overflow-visible shiso:whitespace-normal shiso:border shiso:align-middle shiso:transition-none',
         sizeClasses[size],
         stroke ? palette.stroke : palette.filled,
-        shape === 'pill' ? 'rounded-full' : 'rounded-md',
-        disabled && 'cursor-not-allowed opacity-50',
+        shape === 'pill' ? 'shiso:rounded-full' : 'shiso:rounded-md',
+        disabled && 'shiso:cursor-not-allowed shiso:opacity-50',
         className,
       )}
       aria-disabled={disabled || undefined}

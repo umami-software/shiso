@@ -12,18 +12,23 @@ export default function Home() {
     <div className="bp-hero">
       <BlueprintBackground />
 
-      <div className="mx-auto max-w-3xl pt-32 text-center">
-        <h1 className="text-5xl font-bold tracking-tight text-balance sm:text-6xl md:text-7xl">
+      <div className="shiso:mx-auto shiso:max-w-3xl shiso:pt-32 shiso:text-center">
+        <h1 className="shiso:m-0 shiso:text-5xl shiso:font-bold shiso:tracking-tight shiso:text-balance shiso:sm:text-6xl shiso:md:text-7xl">
           Documentation made easy
         </h1>
 
-        <p className="my-12 text-lg text-muted-foreground text-balance sm:text-xl">
+        <p className="shiso:my-12 shiso:text-lg shiso:text-muted-foreground shiso:text-balance shiso:sm:text-xl">
           Write in Markdown or MDX, configure everything in one file, and publish a fast, searchable
           documentation site anywhere.
         </p>
 
-        <div className="flex justify-center">
-          <Button href="/docs" size="lg" icon="rocket" className="h-11 px-6 text-base">
+        <div className="shiso:flex shiso:justify-center">
+          <Button
+            href="/docs"
+            size="lg"
+            icon="rocket"
+            className="shiso:h-11 shiso:px-6 shiso:text-base"
+          >
             Get started
           </Button>
         </div>

@@ -46,10 +46,10 @@ function isDarkMode(): boolean {
 }
 
 const PLACEMENT_CLASS: Record<MermaidPlacement, string> = {
-  'top-left': 'top-2 left-2',
-  'top-right': 'top-2 right-2',
-  'bottom-left': 'bottom-2 left-2',
-  'bottom-right': 'bottom-2 right-2',
+  'top-left': 'shiso:top-2 shiso:left-2',
+  'top-right': 'shiso:top-2 shiso:right-2',
+  'bottom-left': 'shiso:bottom-2 shiso:left-2',
+  'bottom-right': 'shiso:bottom-2 shiso:right-2',
 };
 
 /**
@@ -120,7 +120,7 @@ export function Mermaid({
   const showControls = actions ?? true;
 
   return (
-    <figure className={styles.mermaid} data-dark={dark ? '' : undefined}>
+    <figure data-shiso-ui="" className={styles.mermaid} data-dark={dark ? '' : undefined}>
       {title ? <figcaption className={styles.mermaidTitle}>{title}</figcaption> : null}
       <div ref={containerRef} className={styles.mermaidViewport}>
         {svg && !error ? (

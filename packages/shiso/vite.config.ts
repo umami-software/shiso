@@ -100,7 +100,7 @@ function fontFaceRule(spec: FontSpec): string {
 }
 
 /** CSS custom-property overrides from `colors`, `fonts`, and `background`. */
-function buildThemeCss(config: DocsConfig): string {
+export function buildThemeCss(config: DocsConfig): string {
   const { colors, background } = config as {
     colors?: { primary?: string; light?: string; dark?: string };
     background?: {
@@ -110,33 +110,34 @@ function buildThemeCss(config: DocsConfig): string {
   };
   const fonts = (config as { fonts?: FontsOption }).fonts;
 
-  const root: string[] = [];
+  const shared: string[] = [];
+  const light: string[] = [];
   const dark: string[] = [];
   const extra: string[] = [];
 
   const lightModePrimary = colors?.primary || colors?.dark;
 
   if (lightModePrimary) {
-    root.push(`--primary:${lightModePrimary};`);
-    root.push(`--ring:${lightModePrimary};`);
-    root.push(`--sidebar-primary:${lightModePrimary};`);
-    root.push(`--sidebar-ring:${lightModePrimary};`);
+    light.push(`--shiso-primary:${lightModePrimary};`);
+    light.push(`--shiso-ring:${lightModePrimary};`);
+    light.push(`--shiso-sidebar-primary:${lightModePrimary};`);
   }
 
-  // Shadcn uses one semantic primary token for high-emphasis actions and
-  // active accents. `dark` supplies the accent when `primary` is omitted.
+  // `light` supplies the dark-mode accent when configured; otherwise fall back
+  // to `primary` or `dark` so dark mode keeps the configured brand hue.
   const darkModeAccent = colors?.light || colors?.primary || colors?.dark;
 
   if (darkModeAccent) {
-    dark.push(`--primary:${darkModeAccent};`);
-    dark.push(`--ring:${darkModeAccent};`);
-    dark.push(`--sidebar-primary:${darkModeAccent};`);
-    dark.push(`--sidebar-ring:${darkModeAccent};`);
+    dark.push(`--shiso-primary:${darkModeAccent};`);
+    dark.push(`--shiso-ring:${darkModeAccent};`);
+    dark.push(`--shiso-sidebar-primary:${darkModeAccent};`);
   }
 
   if (fonts) {
     const body = fonts.body?.family ? fonts.body : fonts;
     const heading = fonts.heading?.family ? fonts.heading : fonts;
+    const bodyWeight = fonts.body?.weight ?? fonts.weight;
+    const headingWeight = fonts.heading?.weight ?? fonts.weight;
 
     for (const spec of [fonts, fonts.heading, fonts.body]) {
       if (spec?.family && spec.source) {
@@ -145,30 +146,32 @@ function buildThemeCss(config: DocsConfig): string {
     }
 
     if (body.family) {
-      root.push(`--font-sans:'${body.family}',system-ui,-apple-system,'Segoe UI',sans-serif;`);
-    }
-
-    if (body.weight) {
-      root.push(`--font-body-weight:${body.weight};`);
-    }
-
-    if (heading.family) {
-      root.push(
-        `--font-heading:'${heading.family}',system-ui,-apple-system,'Segoe UI',sans-serif;`,
+      shared.push(
+        `--shiso-font-sans:'${body.family}',system-ui,-apple-system,'Segoe UI',sans-serif;`,
       );
     }
 
-    if (heading.weight) {
-      root.push(`--font-heading-weight:${heading.weight};`);
+    if (bodyWeight) {
+      shared.push(`--shiso-font-body-weight:${bodyWeight};`);
+    }
+
+    if (heading.family) {
+      shared.push(
+        `--shiso-font-heading:'${heading.family}',system-ui,-apple-system,'Segoe UI',sans-serif;`,
+      );
+    }
+
+    if (headingWeight) {
+      shared.push(`--shiso-font-heading-weight:${headingWeight};`);
     }
   }
 
   if (background?.color?.light) {
-    root.push(`--background:${background.color.light};`);
+    light.push(`--shiso-background:${background.color.light};`);
   }
 
   if (background?.color?.dark) {
-    dark.push(`--background:${background.color.dark};`);
+    dark.push(`--shiso-background:${background.color.dark};`);
   }
 
   if (background?.image) {
@@ -179,7 +182,9 @@ function buildThemeCss(config: DocsConfig): string {
       extra.push(`body{background-image:url(${image});${base}}`);
     } else {
       if (image.light) {
-        extra.push(`body{background-image:url(${image.light});${base}}`);
+        extra.push(
+          `:root:where(:not([data-theme="dark"])) body{background-image:url(${image.light});${base}}`,
+        );
       }
 
       if (image.dark) {
@@ -189,11 +194,12 @@ function buildThemeCss(config: DocsConfig): string {
   }
 
   return [
-    // App styles are loaded by the client entry after this head style in dev.
-    // Use a more specific selector than the default token declarations so
-    // configured theme values win regardless of stylesheet load order.
-    root.length ? `html:root{${root.join('')}}` : '',
-    dark.length ? `html[data-theme="dark"]{${dark.join('')}}` : '',
+    // Default tokens live in `@layer shiso.theme`, so these unlayered declarations
+    // win regardless of stylesheet load order while keeping `(0,1,0)`
+    // specificity so unlayered site overrides in styles.css still take priority.
+    shared.length ? `:root{${shared.join('')}}` : '',
+    light.length ? `:root:where(:not([data-theme="dark"])){${light.join('')}}` : '',
+    dark.length ? `[data-theme="dark"]{${dark.join('')}}` : '',
     ...extra,
   ]
     .filter(Boolean)

@@ -101,16 +101,20 @@ export function CodeBlock({ children, className, style, ...rest }: CodeBlockProp
   };
 
   return (
-    <div data-slot="code-block" className="relative my-5 overflow-hidden rounded-lg bg-card">
+    <div
+      data-slot="code-block"
+      data-shiso-ui=""
+      className="shiso:relative shiso:my-5 shiso:overflow-hidden shiso:rounded-lg shiso:bg-card"
+    >
       {title ? (
         <div
           data-slot="code-block-header"
-          className="flex h-9 items-center border-border border-b px-3 pr-12 font-mono text-muted-foreground text-xs"
+          className="shiso:flex shiso:h-9 shiso:items-center shiso:border-border shiso:border-b shiso:px-3 shiso:pr-12 shiso:font-mono shiso:text-muted-foreground shiso:text-xs"
         >
           {title}
         </div>
       ) : null}
-      <ScrollArea scrollbars="horizontal" className="w-full">
+      <ScrollArea scrollbars="horizontal" className="shiso:w-full">
         <pre
           ref={textInput}
           {...preProps}
@@ -119,11 +123,11 @@ export function CodeBlock({ children, className, style, ...rest }: CodeBlockProp
             {
               ...style,
               counterReset: `line ${start - 1}`,
-              '--code-gutter': gutter,
+              '--shiso-code-gutter': gutter,
             } as CSSProperties
           }
           className={cn(
-            'code-block w-max min-w-full py-3 font-mono text-foreground text-sm leading-[1.6]',
+            'code-block shiso:w-max shiso:min-w-full shiso:py-3 shiso:font-mono shiso:text-foreground shiso:text-sm shiso:leading-[1.6]',
             className,
           )}
         >
@@ -135,13 +139,17 @@ export function CodeBlock({ children, className, style, ...rest }: CodeBlockProp
         variant="ghost"
         size="icon-sm"
         className={cn(
-          'absolute right-3 inline-flex size-7 items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground',
-          title ? 'top-1' : 'top-2.5',
+          'shiso:absolute shiso:right-3 shiso:inline-flex shiso:size-7 shiso:items-center shiso:justify-center shiso:rounded-sm shiso:text-muted-foreground shiso:hover:bg-accent shiso:hover:text-accent-foreground',
+          title ? 'shiso:top-1' : 'shiso:top-2.5',
         )}
         onClick={handleCopy}
         aria-label={copied ? labels.copied : labels.copyCode}
       >
-        {copied ? <CheckIcon className="size-3.5 text-primary" /> : <Copy className="size-3.5" />}
+        {copied ? (
+          <CheckIcon className="shiso:size-3.5 shiso:text-primary" />
+        ) : (
+          <Copy className="shiso:size-3.5" />
+        )}
       </Button>
     </div>
   );

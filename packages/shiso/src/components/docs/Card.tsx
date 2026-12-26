@@ -37,12 +37,12 @@ const CARD_TYPE_ICONS: Record<CardType, ReactNode> = {
 };
 
 const CARD_TYPE_HOVER: Record<CardType, string> = {
-  note: 'hover:border-border',
-  info: 'hover:border-blue-300 dark:hover:border-blue-400/40',
-  warning: 'hover:border-amber-300 dark:hover:border-amber-400/40',
-  tip: 'hover:border-green-300 dark:hover:border-green-400/40',
-  check: 'hover:border-emerald-300 dark:hover:border-emerald-400/40',
-  danger: 'hover:border-destructive/40',
+  note: 'shiso:hover:border-border',
+  info: 'shiso:hover:border-blue-300 shiso:dark:hover:border-blue-400/40',
+  warning: 'shiso:hover:border-amber-300 shiso:dark:hover:border-amber-400/40',
+  tip: 'shiso:hover:border-green-300 shiso:dark:hover:border-green-400/40',
+  check: 'shiso:hover:border-emerald-300 shiso:dark:hover:border-emerald-400/40',
+  danger: 'shiso:hover:border-destructive/40',
 };
 
 function DocsCardContent({
@@ -58,14 +58,14 @@ function DocsCardContent({
   const resolvedIcon = resolveIcon(icon, 24) || (type ? CARD_TYPE_ICONS[type] : null);
 
   return (
-    <CardContent className="p-0">
+    <CardContent className="shiso:p-0">
       {img ? <img src={img} alt="" className={styles.cardImage} /> : null}
       <div className={styles.cardInner} data-slot="card-inner">
         <div className={styles.cardMain} data-slot="card-main">
           <div className={styles.cardHeader} data-slot="card-header">
             {resolvedIcon ? (
               <span
-                className={`${styles.cardIcon} ${type ? 'text-inherit' : 'text-primary'}`}
+                className={`${styles.cardIcon} ${type ? 'shiso:text-inherit' : 'shiso:text-primary'}`}
                 style={color ? { color } : undefined}
               >
                 {resolvedIcon}
@@ -131,7 +131,8 @@ export function Card({
     return content;
   }
 
-  const linkClassName = 'block h-full no-underline hover:no-underline active:no-underline';
+  const linkClassName =
+    'shiso:block shiso:h-full shiso:no-underline shiso:hover:no-underline shiso:active:no-underline';
 
   if (external) {
     return (

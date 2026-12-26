@@ -12,11 +12,12 @@ import { methodBadgeText, methodColor } from '@/lib/openapi';
 import type { DocsTab, NavGroupNode, NavNode } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
-const sectionLabelClass = 'flex min-w-0 items-center gap-[0.4rem] pb-2 pr-1 font-bold text-inherit';
+const sectionLabelClass =
+  'shiso:flex shiso:min-w-0 shiso:items-center shiso:gap-[0.4rem] shiso:pb-2 shiso:pr-1 shiso:font-bold shiso:text-inherit';
 const groupLabelClass =
-  'flex min-w-0 items-center gap-[0.4rem] py-2 pl-3 pr-1 font-medium text-inherit';
+  'shiso:flex shiso:min-w-0 shiso:items-center shiso:gap-[0.4rem] shiso:py-2 shiso:pl-3 shiso:pr-1 shiso:font-medium shiso:text-inherit';
 const selectedClass =
-  'border-l-sidebar-primary font-bold text-sidebar-primary hover:text-sidebar-primary';
+  'shiso:border-l-sidebar-primary shiso:font-bold shiso:text-sidebar-primary shiso:hover:text-sidebar-primary';
 
 export interface SideNavProps {
   tabs: DocsTab[];
@@ -90,35 +91,35 @@ function CollapsibleGroup({
   };
 
   const chevron = (
-    <ChevronRight className="size-3.5 shrink-0 origin-center text-muted-foreground transition-[color,transform] duration-150 group-hover/section:text-sidebar-accent-foreground group-aria-expanded/collapsible-trigger:rotate-90" />
+    <ChevronRight className="shiso:size-3.5 shiso:shrink-0 shiso:origin-center shiso:text-muted-foreground shiso:transition-[color,transform] shiso:duration-150 shiso:group-hover/section:text-sidebar-foreground shiso:group-aria-expanded/collapsible-trigger:rotate-90" />
   );
 
   const isTopLevel = depth === 0;
   const rootSelected = node.root?.page.url === pathname;
   const headerClass = isTopLevel
-    ? 'flex min-w-0 items-center text-sidebar-foreground'
+    ? 'shiso:flex shiso:min-w-0 shiso:items-center shiso:text-sidebar-foreground'
     : cn(
-        'flex items-center border-l border-l-sidebar-border text-muted-foreground hover:text-sidebar-accent-foreground',
-        { 'pl-6': depth > 1 },
+        'shiso:flex shiso:items-center shiso:border-l shiso:border-l-sidebar-border shiso:text-muted-foreground shiso:hover:text-sidebar-foreground',
+        { 'shiso:pl-6': depth > 1 },
       );
 
   const fixedHeader = (
     <div
       className={cn(headerClass, {
         [selectedClass]: rootSelected && !isTopLevel,
-        'text-sidebar-primary': rootSelected && isTopLevel,
+        'shiso:text-sidebar-primary': rootSelected && isTopLevel,
       })}
     >
       {node.root ? (
         <Link
           to={node.root.page.url}
-          className={cn(isTopLevel ? sectionLabelClass : groupLabelClass, 'flex-1')}
+          className={cn(isTopLevel ? sectionLabelClass : groupLabelClass, 'shiso:flex-1')}
         >
           {resolveIcon(node.icon)}
           {node.label}
         </Link>
       ) : (
-        <span className={cn(isTopLevel ? sectionLabelClass : groupLabelClass, 'flex-1')}>
+        <span className={cn(isTopLevel ? sectionLabelClass : groupLabelClass, 'shiso:flex-1')}>
           {resolveIcon(node.icon)}
           {node.label}
         </span>
@@ -131,9 +132,9 @@ function CollapsibleGroup({
     fixedHeader
   ) : drilldown !== false && node.root ? (
     <div
-      className={cn(headerClass, 'group/section flex items-center', {
+      className={cn(headerClass, 'shiso:group/section shiso:flex shiso:items-center', {
         [selectedClass]: rootSelected && !isTopLevel,
-        'text-sidebar-primary': rootSelected && isTopLevel,
+        'shiso:text-sidebar-primary': rootSelected && isTopLevel,
       })}
     >
       <Link to={node.root.page.url} className={isTopLevel ? sectionLabelClass : groupLabelClass}>
@@ -146,7 +147,7 @@ function CollapsibleGroup({
             type="button"
             variant="ghost"
             size="icon-xs"
-            className="group/collapsible-trigger inline-flex size-6 items-center justify-center rounded-sm text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+            className="shiso:group/collapsible-trigger shiso:inline-flex shiso:size-6 shiso:items-center shiso:justify-center shiso:rounded-sm shiso:text-muted-foreground shiso:hover:bg-sidebar-accent shiso:hover:text-sidebar-accent-foreground"
             aria-label={`${isExpanded ? collapseLabel : expandLabel} ${node.label}`}
           />
         }
@@ -162,10 +163,10 @@ function CollapsibleGroup({
           variant="ghost"
           className={cn(
             headerClass,
-            'group/section group/collapsible-trigger flex h-auto w-full items-center justify-start gap-[0.4rem] whitespace-normal rounded-none px-0 py-0 text-left hover:bg-transparent aria-expanded:bg-transparent dark:hover:bg-transparent',
+            'shiso:group/section shiso:group/collapsible-trigger shiso:flex shiso:h-auto shiso:w-full shiso:items-center shiso:justify-start shiso:gap-[0.4rem] shiso:whitespace-normal shiso:rounded-none shiso:px-0 shiso:py-0 shiso:text-left shiso:hover:bg-transparent shiso:aria-expanded:bg-transparent shiso:dark:hover:bg-transparent',
             {
-              'pb-2 font-bold text-sidebar-foreground': isTopLevel,
-              'border-l border-l-sidebar-border px-3 py-2 font-medium text-muted-foreground hover:text-sidebar-accent-foreground':
+              'shiso:pb-2 shiso:font-bold shiso:text-sidebar-foreground': isTopLevel,
+              'shiso:border-l shiso:border-l-sidebar-border shiso:px-3 shiso:py-2 shiso:font-medium shiso:text-muted-foreground shiso:hover:text-sidebar-foreground':
                 !isTopLevel,
             },
           )}
@@ -180,9 +181,9 @@ function CollapsibleGroup({
 
   if (!collapsible) {
     return (
-      <div className="flex flex-col">
+      <div className="shiso:flex shiso:flex-col">
         {fixedHeader}
-        <div className="flex flex-col">
+        <div className="shiso:flex shiso:flex-col">
           <NavNodes
             nodes={node.children}
             pathname={pathname}
@@ -197,10 +198,14 @@ function CollapsibleGroup({
   }
 
   return (
-    <Collapsible open={expanded} onOpenChange={handleOpenChange} className="flex flex-col">
+    <Collapsible
+      open={expanded}
+      onOpenChange={handleOpenChange}
+      className="shiso:flex shiso:flex-col"
+    >
       {header}
       <CollapsibleContent>
-        <div className="flex flex-col">
+        <div className="shiso:flex shiso:flex-col">
           <NavNodes
             nodes={node.children}
             pathname={pathname}
@@ -245,13 +250,13 @@ function NavNodes({
           target={node.target}
           rel={node.target === '_blank' ? 'noreferrer' : undefined}
           className={cn(
-            'flex min-w-0 items-center gap-[0.4rem] border-l border-l-sidebar-border px-3 py-[0.55rem] text-muted-foreground hover:text-sidebar-accent-foreground [overflow-wrap:anywhere]',
-            { 'pl-6': depth > 1 },
+            'shiso:flex shiso:min-w-0 shiso:items-center shiso:gap-[0.4rem] shiso:border-l shiso:border-l-sidebar-border shiso:px-3 shiso:py-[0.55rem] shiso:text-muted-foreground shiso:hover:text-sidebar-foreground shiso:[overflow-wrap:anywhere]',
+            { 'shiso:pl-6': depth > 1 },
           )}
         >
           {resolveIcon(node.icon)}
           {node.label}
-          <ExternalLink size={12} className="ml-auto opacity-60" />
+          <ExternalLink size={12} className="shiso:ml-auto shiso:opacity-60" />
         </a>,
       );
       return;
@@ -266,11 +271,11 @@ function NavNodes({
           key={url}
           to={url}
           className={cn(
-            'flex min-w-0 items-center gap-[0.4rem] border-l border-l-sidebar-border px-3 py-[0.55rem] [overflow-wrap:anywhere]',
+            'shiso:flex shiso:min-w-0 shiso:items-center shiso:gap-[0.4rem] shiso:border-l shiso:border-l-sidebar-border shiso:px-3 shiso:py-[0.55rem] shiso:[overflow-wrap:anywhere]',
             {
-              'pl-6': depth > 1,
+              'shiso:pl-6': depth > 1,
               [selectedClass]: isSelected,
-              'text-muted-foreground hover:text-sidebar-accent-foreground': !isSelected,
+              'shiso:text-muted-foreground shiso:hover:text-sidebar-foreground': !isSelected,
             },
           )}
         >
@@ -279,7 +284,7 @@ function NavNodes({
             <MethodBadge
               color={methodColor(method)}
               size="xs"
-              className="w-10 shrink-0 justify-center whitespace-nowrap font-mono"
+              className="shiso:w-10 shiso:shrink-0 shiso:justify-center shiso:whitespace-nowrap shiso:font-mono"
             >
               {methodBadgeText(method)}
             </MethodBadge>
@@ -288,7 +293,7 @@ function NavNodes({
           {!method && tag ? (
             <Badge
               variant="secondary"
-              className="ml-auto h-auto rounded-sm px-[0.35rem] py-[0.05rem] text-[0.7rem] text-muted-foreground uppercase"
+              className="shiso:ml-auto shiso:h-auto shiso:rounded-sm shiso:px-[0.35rem] shiso:py-[0.05rem] shiso:text-[0.7rem] shiso:text-muted-foreground shiso:uppercase"
             >
               {tag}
             </Badge>
@@ -329,8 +334,13 @@ export function SideNav({
   const nodes = navigation[activeTabId] || navigation[tabs[0]?.id] || [];
 
   return (
-    <ScrollArea className={cn('w-full max-w-full', { 'min-h-0 grow': isSticky })}>
-      <nav className="flex w-full flex-col gap-6 pr-4 text-sm" aria-label={navigationLabel}>
+    <ScrollArea
+      className={cn('shiso:w-full shiso:max-w-full', { 'shiso:min-h-0 shiso:grow': isSticky })}
+    >
+      <nav
+        className="shiso:flex shiso:w-full shiso:flex-col shiso:gap-6 shiso:pr-4 shiso:text-sm"
+        aria-label={navigationLabel}
+      >
         {anchors.length ? (
           <NavNodes
             nodes={anchors}

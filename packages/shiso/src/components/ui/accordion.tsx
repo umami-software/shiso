@@ -6,7 +6,7 @@ function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
   return (
     <AccordionPrimitive.Root
       data-slot="accordion"
-      className={cn('flex w-full flex-col', className)}
+      className={cn('shiso:flex shiso:w-full shiso:flex-col', className)}
       {...props}
     />
   );
@@ -16,7 +16,7 @@ function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn('not-last:border-b', className)}
+      className={cn('shiso:not-last:border-b shiso:not-last:border-border', className)}
       {...props}
     />
   );
@@ -24,11 +24,11 @@ function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
 
 function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.Trigger.Props) {
   return (
-    <AccordionPrimitive.Header className="flex">
+    <AccordionPrimitive.Header className="shiso:flex">
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          'group/accordion-trigger relative flex flex-1 items-start justify-between rounded-lg border border-transparent py-2.5 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:after:border-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground',
+          'shiso:group/accordion-trigger shiso:relative shiso:flex shiso:flex-1 shiso:cursor-pointer shiso:items-start shiso:justify-between shiso:rounded-lg shiso:border shiso:border-transparent shiso:bg-transparent shiso:py-2.5 shiso:text-left shiso:text-sm shiso:font-medium shiso:transition-all shiso:outline-none shiso:hover:underline shiso:focus-visible:border-ring shiso:focus-visible:ring-3 shiso:focus-visible:ring-ring/50 shiso:focus-visible:after:border-ring shiso:aria-disabled:pointer-events-none shiso:aria-disabled:opacity-50 shiso:**:data-[slot=accordion-trigger-icon]:ml-auto shiso:**:data-[slot=accordion-trigger-icon]:size-4 shiso:**:data-[slot=accordion-trigger-icon]:text-muted-foreground',
           className,
         )}
         {...props}
@@ -36,11 +36,11 @@ function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.
         {children}
         <ChevronDownIcon
           data-slot="accordion-trigger-icon"
-          className="pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden"
+          className="shiso:pointer-events-none shiso:shrink-0 shiso:group-aria-expanded/accordion-trigger:hidden"
         />
         <ChevronUpIcon
           data-slot="accordion-trigger-icon"
-          className="pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline"
+          className="shiso:pointer-events-none shiso:hidden shiso:shrink-0 shiso:group-aria-expanded/accordion-trigger:inline"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
@@ -51,12 +51,12 @@ function AccordionContent({ className, children, ...props }: AccordionPrimitive.
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      className="overflow-hidden text-sm data-open:animate-accordion-down data-closed:animate-accordion-up"
+      className="shiso:overflow-hidden shiso:text-sm shiso:data-open:animate-accordion-down shiso:data-closed:animate-accordion-up"
       {...props}
     >
       <div
         className={cn(
-          'h-(--accordion-panel-height) pt-0 pb-2.5 data-ending-style:h-0 data-starting-style:h-0 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4',
+          'shiso:h-(--accordion-panel-height) shiso:pt-0 shiso:pb-2.5 shiso:data-ending-style:h-0 shiso:data-starting-style:h-0 shiso:[&_a]:underline shiso:[&_a]:underline-offset-3 shiso:[&_a]:hover:text-foreground shiso:[&_p:not(:last-child)]:mb-4',
           className,
         )}
       >

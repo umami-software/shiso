@@ -42,7 +42,7 @@ export function CodeGroup({ children }: CodeGroupProps) {
 
   if (blocks.length === 1) {
     return (
-      <div className={`${styles.tabs} [&_[data-slot=code-block-header]]:hidden`}>
+      <div className={`${styles.tabs} shiso:[&_[data-slot=code-block-header]]:hidden`}>
         {blocks[0].content}
       </div>
     );
@@ -52,18 +52,18 @@ export function CodeGroup({ children }: CodeGroupProps) {
     <TabsPrimitive
       value={selected}
       onValueChange={setSelectedKey}
-      className="my-4 gap-0 overflow-hidden rounded-lg bg-card [&_[data-slot=code-block]]:my-0 [&_[data-slot=code-block]]:rounded-none [&_[data-slot=code-block]]:border-0 [&_[data-slot=code-block]]:bg-transparent [&_[data-slot=code-block-header]]:hidden"
+      className="shiso:my-4 shiso:gap-0 shiso:overflow-hidden shiso:rounded-lg shiso:bg-card shiso:[&_[data-slot=code-block]]:my-0 shiso:[&_[data-slot=code-block]]:rounded-none shiso:[&_[data-slot=code-block]]:border-0 shiso:[&_[data-slot=code-block]]:bg-transparent shiso:[&_[data-slot=code-block-header]]:hidden"
     >
       <TabsList
         variant="line"
-        className="h-9 w-full justify-start gap-5 overflow-x-auto overflow-y-hidden rounded-none px-3 py-0 shadow-[inset_0_-1px_0_var(--border)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="shiso:h-9 shiso:w-full shiso:justify-start shiso:gap-5 shiso:overflow-x-auto shiso:overflow-y-hidden shiso:rounded-none shiso:px-3 shiso:py-0 shiso:shadow-[inset_0_-1px_0_var(--shiso-border)] shiso:[scrollbar-width:none] shiso:[&::-webkit-scrollbar]:hidden"
         aria-label={labels.codeSnippets}
       >
         {blocks.map(block => (
           <TabsTrigger
             key={block.id}
             value={block.id}
-            className="flex-none px-0 text-muted-foreground after:bg-primary data-active:text-foreground"
+            className="shiso:flex-none shiso:px-0 shiso:text-muted-foreground shiso:after:bg-primary shiso:data-active:text-foreground"
           >
             {block.title}
           </TabsTrigger>

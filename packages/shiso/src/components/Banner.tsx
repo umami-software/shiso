@@ -48,8 +48,11 @@ export function Banner({
   };
 
   return (
-    <div className="relative flex shrink-0 items-center justify-center gap-2 bg-primary px-10 py-2 text-center text-sm text-primary-foreground">
-      <div className="[&_a:hover]:opacity-[0.85] [&_a]:text-inherit [&_a]:underline [&_a]:underline-offset-2 [&_code]:rounded-sm [&_code]:bg-black/20 [&_code]:px-1 [&_code]:py-[0.0625rem] [&_code]:text-[0.8125rem] [&_code]:font-mono">
+    <div
+      data-shiso-ui=""
+      className="shiso:relative shiso:flex shiso:shrink-0 shiso:items-center shiso:justify-center shiso:gap-2 shiso:bg-primary shiso:px-10 shiso:py-2 shiso:text-center shiso:text-sm shiso:text-primary-foreground"
+    >
+      <div className="shiso:[&_a:hover]:opacity-[0.85] shiso:[&_a]:text-inherit shiso:[&_a]:underline shiso:[&_a]:underline-offset-2 shiso:[&_code]:rounded-sm shiso:[&_code]:bg-black/20 shiso:[&_code]:px-1 shiso:[&_code]:py-[0.0625rem] shiso:[&_code]:text-[0.8125rem] shiso:[&_code]:font-mono">
         {renderInlineMarkdown(banner.content)}
       </div>
       {banner.dismissible && (
@@ -57,7 +60,7 @@ export function Banner({
           type="button"
           variant="ghost"
           size="icon-xs"
-          className="absolute top-1/2 right-3 inline-flex size-6 -translate-y-1/2 items-center justify-center rounded-sm text-inherit opacity-80 hover:bg-black/15 hover:opacity-100"
+          className="shiso:absolute shiso:top-1/2 shiso:right-3 shiso:inline-flex shiso:size-6 shiso:-translate-y-1/2 shiso:items-center shiso:justify-center shiso:rounded-sm shiso:text-inherit shiso:opacity-80 shiso:hover:bg-black/15 shiso:hover:opacity-100"
           onClick={handleDismiss}
           aria-label={dismissLabel}
         >

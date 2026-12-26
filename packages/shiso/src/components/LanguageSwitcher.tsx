@@ -44,9 +44,9 @@ export function LanguageSwitcher() {
         aria-label={`Language: ${getLanguageName(current.language)}`}
       >
         {getLanguageName(current.language)}
-        <ChevronRight className="size-3.5 rotate-90 text-muted-foreground" />
+        <ChevronRight className="shiso:size-3.5 shiso:rotate-90 shiso:text-muted-foreground" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="min-w-32">
+      <DropdownMenuContent align="start" className="shiso:min-w-32">
         <DropdownMenuRadioGroup
           value={current.language}
           onValueChange={language => {

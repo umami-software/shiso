@@ -26,7 +26,7 @@ function FieldChildren({ node }: { node: SchemaNode }) {
     <>
       {node.description}
       {node.enum && node.enum.length > 0 && (
-        <div className="mt-1">
+        <div className="shiso:mt-1">
           {labels.fieldOptions}{' '}
           {node.enum.map((value, index) => (
             <span key={value}>
@@ -209,13 +209,15 @@ export function OpenApiOperation({
         <section>
           <h2 id={responses.id}>{responses.name}</h2>
           {operation.responses.map(response => (
-            <div key={response.status} className="mt-6 first:mt-0">
-              <div className="flex items-center gap-2">
+            <div key={response.status} className="shiso:mt-6 shiso:first:mt-0">
+              <div className="shiso:flex shiso:items-center shiso:gap-2">
                 <Badge color={statusColor(response.status)} size="sm">
                   {response.status}
                 </Badge>
                 {response.description && (
-                  <span className="text-muted-foreground text-sm">{response.description}</span>
+                  <span className="shiso:text-muted-foreground shiso:text-sm">
+                    {response.description}
+                  </span>
                 )}
               </div>
               {response.schema && <SchemaFields node={response.schema} />}

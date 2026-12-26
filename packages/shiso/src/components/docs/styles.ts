@@ -4,125 +4,140 @@ export const styles = {
      small medium-weight triggers with hover underline. Only margins are added.
      The trigger header is an <h3> and panel text renders as <p>, so the
      .docs-markdown typography margins must be cancelled for those elements. */
-  accordion: 'my-3 [&_h3:has(>[data-slot=accordion-trigger])]:m-0',
-  accordionGroup: 'my-4 [&_h3:has(>[data-slot=accordion-trigger])]:m-0',
+  accordion: 'shiso:my-3 shiso:[&_h3:has(>[data-slot=accordion-trigger])]:m-0',
+  accordionGroup: 'shiso:my-4 shiso:[&_h3:has(>[data-slot=accordion-trigger])]:m-0',
   accordionItem: '',
-  accordionTrigger: 'text-foreground',
-  accordionContent: 'text-muted-foreground [&_p]:mt-0 [&_p:last-child]:mb-0',
-  expandableTrigger: 'items-center py-3 text-sm font-normal text-foreground hover:no-underline',
+  accordionTrigger: 'shiso:text-foreground',
+  accordionContent: 'shiso:text-muted-foreground shiso:[&_p]:mt-0 shiso:[&_p:last-child]:mb-0',
+  expandableTrigger:
+    'shiso:items-center shiso:py-3 shiso:text-sm shiso:font-normal shiso:text-foreground shiso:hover:no-underline',
   /* Indent by chevron width + gap so body text lines up with the title. */
-  expandableContent: 'pl-6',
+  expandableContent: 'shiso:pl-6',
 
-  callout: 'my-4 flex items-start gap-3 rounded-lg border px-3 py-2.5 text-sm leading-6',
-  calloutIcon: 'flex h-6 w-5 shrink-0 items-center justify-center [&_svg]:block [&_svg]:size-4',
+  callout:
+    'shiso:my-4 shiso:flex shiso:items-start shiso:gap-3 shiso:rounded-lg shiso:border shiso:px-3 shiso:py-2.5 shiso:text-sm shiso:leading-6',
+  calloutIcon:
+    'shiso:flex shiso:h-6 shiso:w-5 shiso:shrink-0 shiso:items-center shiso:justify-center shiso:[&_svg]:block shiso:[&_svg]:size-4',
   calloutBody:
-    'flex min-w-0 flex-1 flex-col gap-[0.35rem] [&>:first-child]:mt-0 [&>:last-child]:mb-0 [&_:where(p,ul,ol)]:my-[0.35rem] [&>:where(p,ul,ol):first-child]:mt-0 [&>:where(p,ul,ol):last-child]:mb-0',
-  calloutDescription: 'text-sm text-inherit leading-6 [&>:first-child]:mt-0 [&>:last-child]:mb-0',
-  calloutTitle: 'font-semibold leading-6',
-  note: 'border-border bg-muted/50 text-foreground',
-  info: 'border-blue-300 bg-blue-50 text-blue-900 dark:border-blue-400/40 dark:bg-blue-400/10 dark:text-blue-300',
+    'shiso:flex shiso:min-w-0 shiso:flex-1 shiso:flex-col shiso:gap-[0.35rem] shiso:[&>:first-child]:mt-0 shiso:[&>:last-child]:mb-0 shiso:[&_:where(p,ul,ol)]:my-[0.35rem] shiso:[&>:where(p,ul,ol):first-child]:mt-0 shiso:[&>:where(p,ul,ol):last-child]:mb-0',
+  calloutDescription:
+    'shiso:text-sm shiso:text-inherit shiso:leading-6 shiso:[&>:first-child]:mt-0 shiso:[&>:last-child]:mb-0',
+  calloutTitle: 'shiso:font-semibold shiso:leading-6',
+  note: 'shiso:border-border shiso:bg-muted/50 shiso:text-foreground',
+  info: 'shiso:border-blue-300 shiso:bg-blue-50 shiso:text-blue-900 shiso:dark:border-blue-400/40 shiso:dark:bg-blue-400/10 shiso:dark:text-blue-300',
   warning:
-    'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-400/40 dark:bg-amber-400/10 dark:text-amber-300',
-  tip: 'border-green-300 bg-green-50 text-green-900 dark:border-green-400/40 dark:bg-green-400/10 dark:text-green-300',
+    'shiso:border-amber-300 shiso:bg-amber-50 shiso:text-amber-900 shiso:dark:border-amber-400/40 shiso:dark:bg-amber-400/10 shiso:dark:text-amber-300',
+  tip: 'shiso:border-green-300 shiso:bg-green-50 shiso:text-green-900 shiso:dark:border-green-400/40 shiso:dark:bg-green-400/10 shiso:dark:text-green-300',
   check:
-    'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-400/40 dark:bg-emerald-400/10 dark:text-emerald-300',
-  danger: 'border-destructive/40 bg-destructive/10 text-destructive',
+    'shiso:border-emerald-300 shiso:bg-emerald-50 shiso:text-emerald-900 shiso:dark:border-emerald-400/40 shiso:dark:bg-emerald-400/10 shiso:dark:text-emerald-300',
+  danger: 'shiso:border-destructive/40 shiso:bg-destructive/10 shiso:text-destructive',
 
-  card: 'block h-full gap-0 rounded-lg border border-border p-4 text-sm ring-0 hover:border-primary',
+  card: 'shiso:block shiso:h-full shiso:gap-0 shiso:rounded-lg shiso:border shiso:border-border shiso:p-4 shiso:text-sm shiso:ring-0 shiso:hover:border-primary',
   /* Typed cards bring their own tinted background; plain cards get the surface tint. */
-  cardPlain: 'bg-card',
+  cardPlain: 'shiso:bg-card',
   cardHorizontal:
-    '[&_[data-slot=card-inner]]:items-center [&_[data-slot=card-main]]:flex-row [&_[data-slot=card-main]]:items-center [&_[data-slot=card-main]]:gap-3 [&_[data-slot=card-body]]:m-0 [&_[data-slot=card-header]]:flex-row [&_[data-slot=card-header]]:items-center [&_[data-slot=card-header]]:gap-2',
+    'shiso:[&_[data-slot=card-inner]]:items-center shiso:[&_[data-slot=card-main]]:flex-row shiso:[&_[data-slot=card-main]]:items-center shiso:[&_[data-slot=card-main]]:gap-3 shiso:[&_[data-slot=card-body]]:m-0 shiso:[&_[data-slot=card-header]]:flex-row shiso:[&_[data-slot=card-header]]:items-center shiso:[&_[data-slot=card-header]]:gap-2',
   cardTyped:
-    '[&_[data-slot=card-title]]:text-inherit [&_[data-slot=card-body]]:text-inherit [&_[data-slot=card-cta]]:text-inherit [&_[data-slot=card-arrow]]:text-inherit',
-  cardImageLayout: 'p-0 [&_[data-slot=card-inner]]:p-6',
-  cardImage: 'block aspect-video w-full border-border border-b object-cover',
-  cardInner: 'flex items-start justify-between gap-3',
-  cardMain: 'flex min-w-0 flex-col gap-2',
-  cardHeader: 'flex flex-col items-start gap-3',
-  cardIcon: 'inline-flex shrink-0 items-center justify-center [&_img]:size-6 [&_svg]:size-6',
-  cardTitle: 'text-sm font-semibold text-foreground',
-  cardBody: 'text-muted-foreground [&>:first-child]:mt-0 [&>:last-child]:mb-0',
+    'shiso:[&_[data-slot=card-title]]:text-inherit shiso:[&_[data-slot=card-body]]:text-inherit shiso:[&_[data-slot=card-cta]]:text-inherit shiso:[&_[data-slot=card-arrow]]:text-inherit',
+  cardImageLayout: 'shiso:p-0 shiso:[&_[data-slot=card-inner]]:p-6',
+  cardImage:
+    'shiso:block shiso:aspect-video shiso:w-full shiso:border-border shiso:border-b shiso:object-cover',
+  cardInner: 'shiso:flex shiso:items-start shiso:justify-between shiso:gap-3',
+  cardMain: 'shiso:flex shiso:min-w-0 shiso:flex-col shiso:gap-2',
+  cardHeader: 'shiso:flex shiso:flex-col shiso:items-start shiso:gap-3',
+  cardIcon:
+    'shiso:inline-flex shiso:shrink-0 shiso:items-center shiso:justify-center shiso:[&_img]:size-6 shiso:[&_svg]:size-6',
+  cardTitle: 'shiso:text-sm shiso:font-semibold shiso:text-foreground',
+  cardBody: 'shiso:text-muted-foreground shiso:[&>:first-child]:mt-0 shiso:[&>:last-child]:mb-0',
   cardCta:
-    'flex shrink-0 items-center gap-[0.35rem] text-[0.9rem] font-medium text-muted-foreground',
-  cardArrow: 'shrink-0 text-muted-foreground',
+    'shiso:flex shiso:shrink-0 shiso:items-center shiso:gap-[0.35rem] shiso:text-[0.9rem] shiso:font-medium shiso:text-muted-foreground',
+  cardArrow: 'shiso:shrink-0 shiso:text-muted-foreground',
 
-  grid: 'my-4 grid grid-cols-1 gap-4',
-  gridCols1: 'md:grid-cols-1',
-  gridCols2: 'md:grid-cols-2',
-  gridCols3: 'md:grid-cols-3',
-  gridCols4: 'md:grid-cols-4',
-  column: 'min-w-0 [&>:first-child]:mt-0 [&>:last-child]:mb-0',
-  icon: 'inline-block align-[-0.145em]',
+  grid: 'shiso:my-4 shiso:grid shiso:grid-cols-1 shiso:gap-4',
+  gridCols1: 'shiso:md:grid-cols-1',
+  gridCols2: 'shiso:md:grid-cols-2',
+  gridCols3: 'shiso:md:grid-cols-3',
+  gridCols4: 'shiso:md:grid-cols-4',
+  column: 'shiso:min-w-0 shiso:[&>:first-child]:mt-0 shiso:[&>:last-child]:mb-0',
+  icon: 'shiso:inline-block shiso:align-[-0.145em]',
 
-  tabs: 'my-4 gap-0',
+  tabs: 'shiso:my-4 shiso:gap-0',
 
-  frameWrapper: 'my-4',
-  frameHint: 'mb-4 flex items-start gap-2 text-sm font-medium leading-5 text-foreground',
+  frameWrapper: 'shiso:my-4',
+  frameHint:
+    'shiso:mb-4 shiso:flex shiso:items-start shiso:gap-2 shiso:text-sm shiso:font-medium shiso:leading-5 shiso:text-foreground',
   frameHintIcon:
-    'flex h-5 shrink-0 items-center text-muted-foreground [&_svg]:size-4 [&_svg]:fill-current',
-  frame: 'relative overflow-hidden rounded-2xl border border-border bg-muted/25 p-2',
+    'shiso:flex shiso:h-5 shiso:shrink-0 shiso:items-center shiso:text-muted-foreground shiso:[&_svg]:size-4 shiso:[&_svg]:fill-current',
+  frame:
+    'shiso:relative shiso:m-0 shiso:overflow-hidden shiso:rounded-2xl shiso:border shiso:border-border shiso:bg-muted/25 shiso:p-2',
   frameContent:
-    'relative flex flex-col items-center justify-center gap-4 overflow-hidden rounded-xl [&_p]:m-0 [&_p]:max-w-full [&_img]:m-0 [&_img]:h-auto [&_img]:max-w-full [&_video]:w-full [&_[data-slot=zoomable-image]]:m-0',
+    'shiso:relative shiso:flex shiso:flex-col shiso:items-center shiso:justify-center shiso:gap-4 shiso:overflow-hidden shiso:rounded-xl shiso:[&_p]:m-0 shiso:[&_p]:max-w-full shiso:[&_img]:m-0 shiso:[&_img]:h-auto shiso:[&_img]:max-w-full shiso:[&_video]:w-full shiso:[&_[data-slot=zoomable-image]]:m-0',
   frameCaption:
-    'relative mt-3 px-4 pb-1 text-center text-sm leading-5 text-muted-foreground [&_p]:m-0 [&_a]:font-semibold',
+    'shiso:relative shiso:mt-3 shiso:px-4 shiso:pb-1 shiso:text-center shiso:text-sm shiso:leading-5 shiso:text-muted-foreground shiso:[&_p]:m-0 shiso:[&_a]:font-semibold',
 
-  code: 'rounded-sm bg-[color-mix(in_srgb,currentColor_4%,transparent)] px-[0.35rem] py-[0.1rem] text-sm text-foreground font-mono',
+  code: 'shiso:rounded-sm shiso:bg-[color-mix(in_srgb,currentColor_4%,transparent)] shiso:px-[0.35rem] shiso:py-[0.1rem] shiso:text-sm shiso:text-foreground shiso:font-mono',
   steps:
-    "relative my-4 flex flex-col gap-5 before:absolute before:top-4 before:bottom-4 before:left-4 before:w-px before:-translate-x-1/2 before:bg-border before:content-['']",
-  step: 'relative flex items-start gap-4',
+    "shiso:relative shiso:my-4 shiso:flex shiso:flex-col shiso:gap-5 shiso:before:absolute shiso:before:top-4 shiso:before:bottom-4 shiso:before:left-4 shiso:before:w-px shiso:before:-translate-x-1/2 shiso:before:bg-border shiso:before:content-['']",
+  step: 'shiso:relative shiso:flex shiso:items-start shiso:gap-4',
   stepNumber:
-    'relative z-[1] flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-card text-[0.9rem] font-semibold text-foreground',
-  stepContent: 'flex min-w-0 grow flex-col gap-2',
-  stepTitle: 'text-[1.1rem] font-semibold text-foreground',
+    'shiso:relative shiso:z-[1] shiso:flex shiso:size-8 shiso:shrink-0 shiso:items-center shiso:justify-center shiso:rounded-full shiso:border shiso:border-border shiso:bg-card shiso:text-[0.9rem] shiso:font-semibold shiso:text-foreground',
+  stepContent: 'shiso:flex shiso:min-w-0 shiso:grow shiso:flex-col shiso:gap-2',
+  stepTitle: 'shiso:text-[1.1rem] shiso:font-semibold shiso:text-foreground',
 
   tooltipTrigger:
-    'peer cursor-help border-0 border-muted-foreground border-b border-dotted bg-transparent p-0 text-inherit [font:inherit]',
+    'shiso:peer shiso:cursor-help shiso:border-0 shiso:border-muted-foreground shiso:border-b shiso:border-dotted shiso:bg-transparent shiso:p-0 shiso:text-inherit shiso:[font:inherit]',
 
   update:
-    'my-8 grid scroll-mt-24 grid-cols-1 gap-4 border-border border-t pt-6 md:grid-cols-[220px_minmax(0,1fr)]',
-  updateMeta: 'flex min-w-0 flex-col items-start gap-2 md:sticky md:top-24 md:self-start',
+    'shiso:my-8 shiso:grid shiso:scroll-mt-24 shiso:grid-cols-1 shiso:gap-4 shiso:border-border shiso:border-t shiso:pt-6 shiso:md:grid-cols-[220px_minmax(0,1fr)]',
+  updateMeta:
+    'shiso:flex shiso:min-w-0 shiso:flex-col shiso:items-start shiso:gap-2 shiso:md:sticky shiso:md:top-24 shiso:md:self-start',
   updateLabel:
-    'w-fit text-lg font-semibold text-foreground hover:text-primary hover:underline [&:hover]:decoration-primary',
-  updateDescription: 'text-sm text-muted-foreground leading-6',
-  updateTags: 'flex flex-wrap gap-1.5',
-  updateBody: 'min-w-0 [&>:first-child]:mt-0 [&>:last-child]:mb-0 [&_:where(p,ul,ol)]:leading-7',
-  changelog: 'my-4 flex flex-col',
-  changelogFilters: 'mb-2 flex flex-wrap items-center gap-1',
+    'shiso:w-fit shiso:text-lg shiso:font-semibold shiso:text-foreground shiso:no-underline shiso:hover:text-primary shiso:hover:underline shiso:[&:hover]:decoration-primary',
+  updateDescription: 'shiso:text-sm shiso:text-muted-foreground shiso:leading-6',
+  updateTags: 'shiso:flex shiso:flex-wrap shiso:gap-1.5',
+  updateBody:
+    'shiso:min-w-0 shiso:[&>:first-child]:mt-0 shiso:[&>:last-child]:mb-0 shiso:[&_:where(p,ul,ol)]:leading-7',
+  changelog: 'shiso:my-4 shiso:flex shiso:flex-col',
+  changelogFilters: 'shiso:mb-2 shiso:flex shiso:flex-wrap shiso:items-center shiso:gap-1',
   changelogFilterButton:
-    'rounded-md p-0.5 outline-none focus-visible:ring-2 focus-visible:ring-ring [&>[data-slot=badge]]:cursor-pointer',
+    'shiso:cursor-pointer shiso:rounded-md shiso:border-0 shiso:bg-transparent shiso:p-0.5 shiso:outline-none shiso:focus-visible:ring-2 shiso:focus-visible:ring-ring shiso:[&>[data-slot=badge]]:cursor-pointer',
   changelogClear:
-    'ml-1 text-xs font-medium text-muted-foreground hover:text-foreground hover:underline',
-  changelogEmpty: 'my-6 text-sm text-muted-foreground',
+    'shiso:ml-1 shiso:cursor-pointer shiso:border-0 shiso:bg-transparent shiso:p-0 shiso:text-xs shiso:font-medium shiso:text-muted-foreground shiso:hover:text-foreground shiso:hover:underline',
+  changelogEmpty: 'shiso:my-6 shiso:text-sm shiso:text-muted-foreground',
 
-  mermaid: 'my-4',
-  mermaidTitle: 'mb-2 text-sm font-semibold text-foreground',
+  mermaid: 'shiso:my-4',
+  mermaidTitle: 'shiso:mb-2 shiso:text-sm shiso:font-semibold shiso:text-foreground',
   mermaidViewport:
-    'relative overflow-auto rounded-lg border border-border bg-card p-4 [&_svg]:mx-auto [&_svg]:max-w-full [&_svg]:shrink-0',
-  mermaidSvg: 'origin-top-left transition-transform duration-150 [&_svg]:h-auto [&_svg]:max-w-none',
-  mermaidFallback: 'bg-transparent p-0 font-mono text-xs text-muted-foreground whitespace-pre-wrap',
-  mermaidError: 'mt-2 text-sm text-destructive',
+    'shiso:relative shiso:overflow-auto shiso:rounded-lg shiso:border shiso:border-border shiso:bg-card shiso:p-4 shiso:[&_svg]:mx-auto shiso:[&_svg]:max-w-full shiso:[&_svg]:shrink-0',
+  mermaidSvg:
+    'shiso:origin-top-left shiso:transition-transform shiso:duration-150 shiso:[&_svg]:h-auto shiso:[&_svg]:max-w-none',
+  mermaidFallback:
+    'shiso:bg-transparent shiso:p-0 shiso:font-mono shiso:text-xs shiso:text-muted-foreground shiso:whitespace-pre-wrap',
+  mermaidError: 'shiso:mt-2 shiso:text-sm shiso:text-destructive',
   mermaidControls:
-    'absolute flex items-center gap-1 rounded-md border border-border bg-background/90 p-1 shadow-sm [&_button]:flex [&_button]:size-6 [&_button]:items-center [&_button]:justify-center [&_button]:rounded [&_button]:text-sm [&_button]:text-muted-foreground [&_button:hover]:bg-muted [&_button:hover]:text-foreground',
+    'shiso:absolute shiso:flex shiso:items-center shiso:gap-1 shiso:rounded-md shiso:border shiso:border-border shiso:bg-background/90 shiso:p-1 shiso:shadow-sm shiso:[&_button]:flex shiso:[&_button]:size-6 shiso:[&_button]:items-center shiso:[&_button]:justify-center shiso:[&_button]:rounded shiso:[&_button]:text-sm shiso:[&_button]:text-muted-foreground shiso:[&_button:hover]:bg-muted shiso:[&_button:hover]:text-foreground',
 
-  panel: 'flex min-w-0 flex-col gap-4 text-sm [&>:first-child]:mt-0 [&>:last-child]:mb-0',
-  panelInline: 'my-4 lg:hidden',
+  panel:
+    'shiso:flex shiso:min-w-0 shiso:flex-col shiso:gap-4 shiso:text-sm shiso:[&>:first-child]:mt-0 shiso:[&>:last-child]:mb-0',
+  panelInline: 'shiso:my-4 shiso:lg:hidden',
 
-  tile: 'block h-full overflow-hidden rounded-lg border border-border bg-card hover:border-primary',
+  tile: 'shiso:block shiso:h-full shiso:overflow-hidden shiso:rounded-lg shiso:border shiso:border-border shiso:bg-card shiso:hover:border-primary',
   tilePreview:
-    'flex h-36 items-center justify-center gap-2 overflow-hidden border-border border-b bg-muted/40 bg-[radial-gradient(circle_at_1px_1px,var(--border)_1px,transparent_0)] bg-[size:16px_16px] p-4 [&_img]:max-h-full [&_img]:w-auto [&_img]:max-w-full [&_img]:object-contain',
-  tileBody: 'flex flex-col gap-1 p-4',
-  tileTitle: 'text-sm font-semibold text-foreground',
-  tileDescription: 'text-sm text-muted-foreground leading-6',
+    'shiso:flex shiso:h-36 shiso:items-center shiso:justify-center shiso:gap-2 shiso:overflow-hidden shiso:border-border shiso:border-b shiso:bg-muted/40 shiso:bg-[radial-gradient(circle_at_1px_1px,var(--shiso-border)_1px,transparent_0)] shiso:bg-[size:16px_16px] shiso:p-4 shiso:[&_img]:max-h-full shiso:[&_img]:w-auto shiso:[&_img]:max-w-full shiso:[&_img]:object-contain',
+  tileBody: 'shiso:flex shiso:flex-col shiso:gap-1 shiso:p-4',
+  tileTitle: 'shiso:text-sm shiso:font-semibold shiso:text-foreground',
+  tileDescription: 'shiso:text-sm shiso:text-muted-foreground shiso:leading-6',
 
-  tree: 'not-prose my-4 overflow-hidden rounded-lg border border-border bg-card text-sm',
-  treeList: 'flex flex-col gap-0.5 p-3',
-  treeGroup: 'my-0 ml-[15px] flex list-none flex-col gap-px border-border border-l pl-1',
-  treeItem: 'my-0 min-w-0 list-none p-0 [&::marker]:content-none',
+  tree: 'not-prose shiso:my-4 shiso:overflow-hidden shiso:rounded-lg shiso:border shiso:border-border shiso:bg-card shiso:text-sm',
+  treeList: 'shiso:flex shiso:flex-col shiso:gap-0.5 shiso:p-3',
+  treeGroup:
+    'shiso:my-0 shiso:ml-[15px] shiso:flex shiso:list-none shiso:flex-col shiso:gap-px shiso:border-border shiso:border-l shiso:pl-1',
+  treeItem: 'shiso:my-0 shiso:min-w-0 shiso:list-none shiso:p-0 shiso:[&::marker]:content-none',
   treeRow:
-    'flex w-full min-w-0 items-center gap-1.5 rounded-md px-2 py-1 text-left text-foreground hover:bg-muted [&:focus-visible]:bg-muted [&:focus-visible]:ring-2 [&:focus-visible]:ring-ring [&:focus-visible]:outline-none',
-  treeChevron: 'shrink-0 text-muted-foreground transition-transform [&[data-open]]:rotate-90',
-  treeIcon: 'shrink-0 text-muted-foreground',
-  treeName: 'min-w-0 flex-1 truncate font-mono text-[0.85rem]',
-  treeHighlight: 'bg-primary/10 text-primary [&_svg]:text-primary',
+    'shiso:flex shiso:w-full shiso:min-w-0 shiso:items-center shiso:gap-1.5 shiso:rounded-md shiso:px-2 shiso:py-1 shiso:text-left shiso:text-foreground shiso:hover:bg-muted shiso:[&:focus-visible]:bg-muted shiso:[&:focus-visible]:ring-2 shiso:[&:focus-visible]:ring-ring shiso:[&:focus-visible]:outline-none',
+  treeChevron:
+    'shiso:shrink-0 shiso:text-muted-foreground shiso:transition-transform shiso:[&[data-open]]:rotate-90',
+  treeIcon: 'shiso:shrink-0 shiso:text-muted-foreground',
+  treeName: 'shiso:min-w-0 shiso:flex-1 shiso:truncate shiso:font-mono shiso:text-[0.85rem]',
+  treeHighlight: 'shiso:bg-primary/10 shiso:text-primary shiso:[&_svg]:text-primary',
 } as const;

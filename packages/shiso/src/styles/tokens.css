@@ -1,114 +1,83 @@
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
-
-:root {
+@theme static {
   --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --font-heading: var(--font-sans);
-  --header-height: 3rem;
-  --radius: 0.625rem;
-
-  --background: #ffffff;
-  --foreground: #171717;
-  --card: #fafafa;
-  --card-foreground: #171717;
-  --popover: #ffffff;
-  --popover-foreground: #171717;
-  --primary: #16a34a;
-  --primary-foreground: #ffffff;
-  --secondary: #f5f5f5;
-  --secondary-foreground: #171717;
-  --muted: #f5f5f5;
-  --muted-foreground: #737373;
-  --accent: #f5f5f5;
-  --accent-foreground: #171717;
-  --destructive: #dc2626;
-  --border: #e5e5e5;
-  --input: #d4d4d4;
-  --ring: #16a34a;
-  --chart-1: #16a34a;
-  --chart-2: #2563eb;
-  --chart-3: #9333ea;
-  --chart-4: #d97706;
-  --chart-5: #dc2626;
-  --sidebar: #fafafa;
-  --sidebar-foreground: #171717;
-  --sidebar-primary: #16a34a;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f5f5f5;
-  --sidebar-accent-foreground: #171717;
-  --sidebar-border: #e5e5e5;
-  --sidebar-ring: #16a34a;
+  --font-heading: var(--shiso-font-sans);
 }
 
-[data-theme="dark"] {
-  --background: #0a0a0a;
-  --foreground: #fafafa;
-  --card: #171717;
-  --card-foreground: #fafafa;
-  --popover: #171717;
-  --popover-foreground: #fafafa;
-  --primary: #16a34a;
-  --primary-foreground: #ffffff;
-  --secondary: #262626;
-  --secondary-foreground: #fafafa;
-  --muted: #262626;
-  --muted-foreground: #a3a3a3;
-  --accent: #262626;
-  --accent-foreground: #fafafa;
-  --destructive: #f87171;
-  --border: #262626;
-  --input: #404040;
-  --ring: #22c55e;
-  --chart-1: #4ade80;
-  --chart-2: #60a5fa;
-  --chart-3: #c084fc;
-  --chart-4: #fbbf24;
-  --chart-5: #f87171;
-  --sidebar: #171717;
-  --sidebar-foreground: #fafafa;
-  --sidebar-primary: #22c55e;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #262626;
-  --sidebar-accent-foreground: #fafafa;
-  --sidebar-border: #262626;
-  --sidebar-ring: #22c55e;
+@theme inline {
+  --color-background: var(--shiso-background);
+  --color-foreground: var(--shiso-foreground);
+  --color-card: var(--shiso-card);
+  --color-popover: var(--shiso-popover);
+  --color-primary: var(--shiso-primary);
+  --color-primary-foreground: var(--shiso-primary-foreground);
+  --color-muted: var(--shiso-muted);
+  --color-muted-foreground: var(--shiso-muted-foreground);
+  --color-accent: var(--shiso-accent);
+  --color-accent-foreground: var(--shiso-accent-foreground);
+  --color-destructive: var(--shiso-destructive);
+  --color-border: var(--shiso-border);
+  --color-input: var(--shiso-input);
+  --color-ring: var(--shiso-ring);
+  --color-sidebar-foreground: var(--shiso-sidebar-foreground);
+  --color-sidebar-primary: var(--shiso-sidebar-primary);
+  --color-sidebar-accent: var(--shiso-sidebar-accent);
+  --color-sidebar-accent-foreground: var(--shiso-sidebar-accent-foreground);
+  --color-sidebar-border: var(--shiso-sidebar-border);
+  --radius-sm: calc(var(--shiso-radius) * 0.6);
+  --radius-md: calc(var(--shiso-radius) * 0.8);
+  --radius-lg: var(--shiso-radius);
+  --radius-xl: calc(var(--shiso-radius) * 1.4);
+  --radius-2xl: calc(var(--shiso-radius) * 1.8);
+  --radius-3xl: calc(var(--shiso-radius) * 2.2);
+  --radius-4xl: calc(var(--shiso-radius) * 2.6);
+}
+
+@layer shiso.theme {
+  :root {
+    --shiso-header-height: 3rem;
+    --shiso-radius: 0.625rem;
+
+    --shiso-background: #ffffff;
+    --shiso-foreground: #171717;
+    --shiso-card: #fafafa;
+    --shiso-popover: #ffffff;
+    --shiso-primary: #16a34a;
+    --shiso-primary-foreground: #ffffff;
+    --shiso-muted: #f5f5f5;
+    --shiso-muted-foreground: #737373;
+    --shiso-accent: #f5f5f5;
+    --shiso-accent-foreground: #171717;
+    --shiso-destructive: #dc2626;
+    --shiso-border: #e5e5e5;
+    --shiso-input: #d4d4d4;
+    --shiso-ring: #16a34a;
+    --shiso-sidebar-foreground: var(--shiso-foreground);
+    --shiso-sidebar-primary: #16a34a;
+    --shiso-sidebar-accent: var(--shiso-accent);
+    --shiso-sidebar-accent-foreground: var(--shiso-accent-foreground);
+    --shiso-sidebar-border: var(--shiso-border);
+  }
+
+  [data-theme="dark"] {
+    --shiso-background: #0a0a0a;
+    --shiso-foreground: #fafafa;
+    --shiso-card: #171717;
+    --shiso-popover: #171717;
+    --shiso-primary: #16a34a;
+    --shiso-primary-foreground: #ffffff;
+    --shiso-muted: #262626;
+    --shiso-muted-foreground: #a3a3a3;
+    --shiso-accent: #262626;
+    --shiso-accent-foreground: #fafafa;
+    --shiso-destructive: #f87171;
+    --shiso-border: #262626;
+    --shiso-input: #404040;
+    --shiso-ring: #22c55e;
+    --shiso-sidebar-foreground: var(--shiso-foreground);
+    --shiso-sidebar-primary: #22c55e;
+    --shiso-sidebar-accent: var(--shiso-accent);
+    --shiso-sidebar-accent-foreground: var(--shiso-accent-foreground);
+    --shiso-sidebar-border: var(--shiso-border);
+  }
 }

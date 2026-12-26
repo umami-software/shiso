@@ -15,7 +15,7 @@ function ScrollArea({ className, children, scrollbars = 'vertical', ...props }: 
     <ScrollAreaPrimitive.Root
       data-slot="scroll-area"
       className={cn(
-        'group/scrollarea relative overflow-hidden [--scroll-area-corner-height:0px] [--scroll-area-corner-width:0px]',
+        'shiso:group/scrollarea shiso:relative shiso:overflow-hidden shiso:[--scroll-area-corner-height:0px] shiso:[--scroll-area-corner-width:0px]',
         className,
       )}
       {...props}
@@ -23,22 +23,24 @@ function ScrollArea({ className, children, scrollbars = 'vertical', ...props }: 
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
         className={cn(
-          'box-border h-full w-full max-w-full rounded-[inherit] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1',
+          'shiso:box-border shiso:h-full shiso:w-full shiso:max-w-full shiso:rounded-[inherit] shiso:outline-none shiso:focus-visible:ring-[3px] shiso:focus-visible:ring-ring/50 shiso:focus-visible:outline-1',
           // Contain overscroll only on the managed axis; containing both axes
           // would swallow vertical wheel events over horizontal-only scroll
           // areas (e.g. code blocks) and block page scrolling.
           scrollbars === 'both'
-            ? 'overscroll-contain'
+            ? 'shiso:overscroll-contain'
             : hasHorizontalScrollbar
-              ? 'overscroll-x-contain'
-              : 'overscroll-y-contain',
+              ? 'shiso:overscroll-x-contain'
+              : 'shiso:overscroll-y-contain',
         )}
       >
         <ScrollAreaPrimitive.Content
           data-slot="scroll-area-content"
           className={cn(
-            'box-border min-w-0',
-            hasHorizontalScrollbar ? 'w-max min-w-full max-w-none' : 'w-full max-w-full',
+            'shiso:box-border shiso:min-w-0',
+            hasHorizontalScrollbar
+              ? 'shiso:w-max shiso:min-w-full shiso:max-w-none'
+              : 'shiso:w-full shiso:max-w-full',
           )}
         >
           {children}
@@ -62,17 +64,17 @@ function ScrollBar({
       data-orientation={orientation}
       orientation={orientation}
       className={cn(
-        'absolute z-[1] flex touch-none rounded-full bg-muted opacity-0 transition-opacity duration-150 select-none group-hover/scrollarea:opacity-100 data-[hovering]:opacity-100 data-[scrolling]:opacity-100',
+        'shiso:absolute shiso:z-[1] shiso:flex shiso:touch-none shiso:rounded-full shiso:bg-muted shiso:opacity-0 shiso:transition-opacity shiso:duration-150 shiso:select-none shiso:group-hover/scrollarea:opacity-100 shiso:data-[hovering]:opacity-100 shiso:data-[scrolling]:opacity-100',
         orientation === 'vertical'
-          ? 'inset-y-0 right-0 w-1.5 flex-col p-px'
-          : 'right-0 bottom-0 left-0 h-1.5 flex-row p-px',
+          ? 'shiso:inset-y-0 shiso:right-0 shiso:w-1.5 shiso:flex-col shiso:p-px'
+          : 'shiso:right-0 shiso:bottom-0 shiso:left-0 shiso:h-1.5 shiso:flex-row shiso:p-px',
         className,
       )}
       {...props}
     >
       <ScrollAreaPrimitive.Thumb
         data-slot="scroll-area-thumb"
-        className="relative shrink-0 rounded-full bg-input transition-colors hover:bg-muted-foreground"
+        className="shiso:relative shiso:shrink-0 shiso:rounded-full shiso:bg-input shiso:transition-colors shiso:hover:bg-muted-foreground"
       />
     </ScrollAreaPrimitive.Scrollbar>
   );

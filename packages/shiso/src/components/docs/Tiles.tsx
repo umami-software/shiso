@@ -31,7 +31,7 @@ export function Tile({ href, title, description, children, target }: TileProps) 
     </>
   );
 
-  const className = `${styles.tile} no-underline hover:no-underline active:no-underline`;
+  const className = `${styles.tile} shiso:no-underline shiso:hover:no-underline shiso:active:no-underline`;
 
   if (external) {
     return (

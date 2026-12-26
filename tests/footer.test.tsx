@@ -9,7 +9,7 @@ describe('Footer', () => {
     );
 
     expect(html).toContain('href="https://shiso.umami.is?ref=docs-footer"');
-    expect(html).toContain('Powered by <span class="font-bold">shiso</span>');
+    expect(html).toContain('Powered by <span class="shiso:font-bold">shiso</span>');
   });
 
   it('renders a custom linked attribution', () => {
@@ -28,7 +28,7 @@ describe('Footer', () => {
     );
 
     expect(html).toContain(
-      '<a href="https://umami.software" target="_blank" rel="noreferrer" class="text-sm hover:text-foreground">Made by Umami Software</a>',
+      '<a href="https://umami.software" target="_blank" rel="noreferrer" class="shiso:text-sm shiso:hover:text-foreground">Made by Umami Software</a>',
     );
     expect(html).not.toContain('Powered by');
   });
@@ -46,7 +46,7 @@ describe('Footer', () => {
       />,
     );
 
-    expect(html).toContain('<span class="text-sm">Made by Umami Software</span>');
+    expect(html).toContain('<span class="shiso:text-sm">Made by Umami Software</span>');
     expect(html).not.toContain('<a ');
   });
 

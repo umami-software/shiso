@@ -35,8 +35,11 @@ function renderSnippet(snippet: string) {
 
   return parts.map((part, index) =>
     index % 2 ? (
-      // biome-ignore lint/suspicious/noArrayIndexKey: parts are positional and never reorder.
-      <mark key={index} className="rounded-xs bg-primary/15 px-px text-primary">
+      <mark
+        // biome-ignore lint/suspicious/noArrayIndexKey: parts are positional and never reorder.
+        key={index}
+        className="shiso:rounded-xs shiso:bg-primary/15 shiso:px-px shiso:text-primary"
+      >
         {part}
       </mark>
     ) : (
@@ -194,23 +197,28 @@ export function Search({
             variant="outline"
             aria-label={compact ? config.prompt : undefined}
             className={cn(
-              'h-auto gap-2 rounded-md bg-card px-2.5 py-1.5 text-muted-foreground hover:border-input hover:bg-card hover:text-foreground',
+              'shiso:h-auto shiso:gap-2 shiso:rounded-md shiso:bg-card shiso:px-2.5 shiso:py-1.5 shiso:text-muted-foreground shiso:hover:border-input shiso:hover:bg-card shiso:hover:text-foreground',
               compact &&
-                'max-lg:size-8 max-lg:border-transparent max-lg:bg-transparent max-lg:p-0 max-lg:text-foreground max-lg:hover:border-transparent max-lg:hover:bg-accent',
+                'shiso:max-lg:size-8 shiso:max-lg:border-transparent shiso:max-lg:bg-transparent shiso:max-lg:p-0 shiso:max-lg:text-foreground shiso:max-lg:hover:border-transparent shiso:max-lg:hover:bg-accent shiso:max-lg:hover:text-accent-foreground',
               className,
             )}
           />
         }
       >
-        <SearchIcon className="size-3.5" />
-        <span className={cn('min-w-24 grow text-left', compact && 'max-lg:hidden')}>
+        <SearchIcon className="shiso:size-3.5" />
+        <span
+          className={cn(
+            'shiso:min-w-24 shiso:grow shiso:text-left',
+            compact && 'shiso:max-lg:hidden',
+          )}
+        >
           {config.prompt}
         </span>
         {config.shortcut ? (
           <kbd
             className={cn(
-              'rounded-sm border border-border bg-muted px-[0.3rem] py-[0.05rem] text-[0.7rem] font-sans',
-              compact && 'max-lg:hidden',
+              'shiso:rounded-sm shiso:border shiso:border-border shiso:bg-muted shiso:px-[0.3rem] shiso:py-[0.05rem] shiso:text-[0.7rem] shiso:font-sans',
+              compact && 'shiso:max-lg:hidden',
             )}
           >
             {config.shortcutLabel}
@@ -219,14 +227,14 @@ export function Search({
       </DialogTrigger>
       <DialogContent
         showCloseButton={false}
-        overlayClassName="bg-black/40 supports-backdrop-filter:backdrop-blur-none"
-        className="top-[10vh] max-w-[calc(100%-2rem)] -translate-y-0 gap-0 overflow-hidden rounded-lg border border-border bg-background p-0 ring-0 shadow-[0_10px_40px_rgba(0,0,0,0.2)] sm:max-w-[34rem]"
+        overlayClassName="shiso:bg-black/40 shiso:supports-backdrop-filter:backdrop-blur-none"
+        className="shiso:top-[10vh] shiso:max-w-[calc(100%-2rem)] shiso:-translate-y-0 shiso:gap-0 shiso:overflow-hidden shiso:rounded-lg shiso:border shiso:border-border shiso:bg-background shiso:p-0 shiso:ring-0 shiso:shadow-[0_10px_40px_rgba(0,0,0,0.2)] shiso:sm:max-w-[34rem]"
       >
-        <DialogTitle className="sr-only">{labels.searchTitle}</DialogTitle>
-        <Command shouldFilter={false} className="rounded-none bg-background p-0">
+        <DialogTitle className="shiso:sr-only">{labels.searchTitle}</DialogTitle>
+        <Command shouldFilter={false} className="shiso:rounded-none shiso:bg-background shiso:p-0">
           <CommandInput
             autoFocus
-            className="text-base md:text-base"
+            className="shiso:text-base shiso:md:text-base"
             placeholder={config.prompt}
             value={query}
             onValueChange={runQuery}
@@ -236,7 +244,7 @@ export function Search({
               }
             }}
           />
-          <CommandList className="max-h-[50vh] border-border border-t">
+          <CommandList className="shiso:max-h-[50vh] shiso:border-border shiso:border-t">
             {hasQuery ? (
               <CommandEmpty>
                 {status === 'loading'
@@ -247,15 +255,15 @@ export function Search({
               </CommandEmpty>
             ) : null}
             {hasQuery && results.length ? (
-              <CommandGroup className="p-2">
+              <CommandGroup className="shiso:p-2">
                 {results.map(result => (
                   <CommandItem
                     key={result.url}
                     value={result.url}
-                    className="block whitespace-normal rounded-md px-3 py-2 text-left [&>svg:last-child]:hidden"
+                    className="shiso:block shiso:whitespace-normal shiso:rounded-md shiso:px-3 shiso:py-2 shiso:text-left shiso:[&>svg:last-child]:hidden"
                     onSelect={() => select(result)}
                   >
-                    <div className="text-[0.9rem] font-semibold text-foreground">
+                    <div className="shiso:text-[0.9rem] shiso:font-semibold shiso:text-foreground">
                       {renderWithQueryHighlight(result.page, query)}
                       {result.heading ? (
                         <>
@@ -265,7 +273,7 @@ export function Search({
                       ) : null}
                     </div>
                     {result.snippet && (
-                      <div className="mt-[0.15rem] line-clamp-2 text-[0.8rem] text-muted-foreground">
+                      <div className="shiso:mt-[0.15rem] shiso:line-clamp-2 shiso:text-[0.8rem] shiso:text-muted-foreground">
                         {renderSnippet(result.snippet)}
                       </div>
                     )}

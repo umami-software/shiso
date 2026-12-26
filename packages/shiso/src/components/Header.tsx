@@ -26,8 +26,8 @@ function NavbarLinkItem({ link, primary = false }: { link: NormalizedLink; prima
   const accessibleLabel = link.ariaLabel || link.icon || link.href;
 
   const className = primary
-    ? `ml-1 inline-flex items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground hover:opacity-90 ${iconOnly ? 'size-8' : 'gap-1.5 px-3.5 py-1.5'}`
-    : `inline-flex items-center rounded-md text-sm font-medium text-foreground hover:bg-accent hover:text-foreground ${iconOnly ? 'size-8 justify-center' : 'gap-1.5 px-2.5 py-1.5'}`;
+    ? `shiso:ml-1 shiso:inline-flex shiso:items-center shiso:justify-center shiso:rounded-full shiso:bg-primary shiso:text-sm shiso:font-semibold shiso:text-primary-foreground shiso:hover:opacity-90 ${iconOnly ? 'shiso:size-8' : 'shiso:gap-1.5 shiso:px-3.5 shiso:py-1.5'}`
+    : `shiso:inline-flex shiso:items-center shiso:rounded-md shiso:text-sm shiso:font-medium shiso:text-foreground shiso:hover:bg-accent shiso:hover:text-accent-foreground ${iconOnly ? 'shiso:size-8 shiso:justify-center' : 'shiso:gap-1.5 shiso:px-2.5 shiso:py-1.5'}`;
   const content = (
     <>
       <ConfiguredIcon icon={link.icon} />
@@ -66,18 +66,28 @@ export function Header({ site }: { site: SiteModel }) {
   const brandHref = logo?.href || getHomeHref(pathname);
   const hasBrand = !!name || !!logo?.light || !!logo?.dark;
   const brandClassName =
-    'inline-flex items-center gap-2 text-xl font-bold text-foreground tracking-[-0.03em]';
+    'shiso:inline-flex shiso:items-center shiso:gap-2 shiso:text-xl shiso:font-bold shiso:text-foreground shiso:tracking-[-0.03em]';
   const brandContent = (
     <>
       {/* With `invert`, one logo serves both modes: a CSS filter forces it to
           white in dark mode instead of swapping to a dark variant. */}
       {logo?.invert && logo.light ? (
-        <img src={logo.light} alt="" className="h-6 w-auto dark:brightness-0 dark:invert" />
+        <img
+          src={logo.light}
+          alt=""
+          className="shiso:h-6 shiso:w-auto shiso:dark:brightness-0 shiso:dark:invert"
+        />
       ) : (
         <>
-          {logo?.light ? <img src={logo.light} alt="" className="h-6 w-auto dark:hidden" /> : null}
+          {logo?.light ? (
+            <img src={logo.light} alt="" className="shiso:h-6 shiso:w-auto shiso:dark:hidden" />
+          ) : null}
           {logo?.dark ? (
-            <img src={logo.dark} alt="" className="hidden h-6 w-auto dark:block" />
+            <img
+              src={logo.dark}
+              alt=""
+              className="shiso:hidden shiso:h-6 shiso:w-auto shiso:dark:block"
+            />
           ) : null}
         </>
       )}
@@ -86,9 +96,12 @@ export function Header({ site }: { site: SiteModel }) {
   );
 
   return (
-    <header className="sticky top-0 z-50 h-[var(--header-height)] shrink-0 border-border border-b bg-[color-mix(in_srgb,var(--background)_92%,transparent)] backdrop-blur-md">
-      <div className="mx-auto grid h-full max-w-[1600px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-5">
-        <div className="flex min-w-0 items-center gap-3 justify-self-start lg:gap-5">
+    <header
+      data-shiso-ui=""
+      className="shiso:sticky shiso:top-0 shiso:z-50 shiso:h-[var(--shiso-header-height)] shiso:shrink-0 shiso:border-border shiso:border-b shiso:bg-[color-mix(in_srgb,var(--shiso-background)_92%,transparent)] shiso:backdrop-blur-md"
+    >
+      <div className="shiso:mx-auto shiso:grid shiso:h-full shiso:max-w-[1600px] shiso:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] shiso:items-center shiso:px-5">
+        <div className="shiso:flex shiso:min-w-0 shiso:items-center shiso:gap-3 shiso:justify-self-start shiso:lg:gap-5">
           <MobileNav site={site} />
           {hasBrand ? (
             isRoutedHref(brandHref, logo?.target) ? (
@@ -106,19 +119,19 @@ export function Header({ site }: { site: SiteModel }) {
               </a>
             )
           ) : null}
-          <div className="hidden items-center gap-2 lg:flex">
+          <div className="shiso:hidden shiso:items-center shiso:gap-2 shiso:lg:flex">
             <VersionSwitcher />
             <LanguageSwitcher />
           </div>
         </div>
-        <div className="h-full min-w-0 justify-self-center">
+        <div className="shiso:h-full shiso:min-w-0 shiso:justify-self-center">
           {docs.showTabs ? <TopNav docs={docs} label={labels.sections} /> : null}
         </div>
-        <div className="flex min-w-0 items-center gap-2 justify-self-end">
+        <div className="shiso:flex shiso:min-w-0 shiso:items-center shiso:gap-2 shiso:justify-self-end">
           <SearchSlot site={site} position="header" compact />
           {/* The sidebar collapses into a sheet on small screens, so its
               search control moves up here until the column is visible. */}
-          <SearchSlot site={site} position="sidebar" className="lg:hidden" compact />
+          <SearchSlot site={site} position="sidebar" className="shiso:lg:hidden" compact />
           {navbar?.links.map(link => (
             <NavbarLinkItem key={link.href} link={link} />
           ))}

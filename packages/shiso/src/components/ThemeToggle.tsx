@@ -23,12 +23,12 @@ export function ThemeToggle({ label }: { label: string }) {
       type="button"
       variant="ghost"
       size="icon"
-      className="inline-flex size-8 items-center justify-center rounded-md text-foreground hover:bg-accent"
+      className="shiso:inline-flex shiso:size-8 shiso:items-center shiso:justify-center shiso:rounded-md shiso:text-foreground shiso:hover:bg-accent shiso:hover:text-accent-foreground"
       onClick={handleClick}
       aria-label={label}
     >
-      <Sun className="size-3.5 dark:hidden" />
-      <Moon className="hidden size-3.5 dark:block" />
+      <Sun className="shiso:size-3.5 shiso:dark:hidden" />
+      <Moon className="shiso:hidden shiso:size-3.5 shiso:dark:block" />
     </Button>
   );
 }

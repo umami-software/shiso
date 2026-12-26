@@ -31,7 +31,7 @@ export function Steps({ children }: StepsProps) {
   }
 
   return (
-    <div className={`${styles.steps} ${steps.length === 1 ? 'before:hidden' : ''}`}>
+    <div className={`${styles.steps} ${steps.length === 1 ? 'shiso:before:hidden' : ''}`}>
       {steps.map((step, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: steps are static MDX content
         <div key={`step-${index + 1}`} className={styles.step}>

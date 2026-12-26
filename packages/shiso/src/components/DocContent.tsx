@@ -116,38 +116,46 @@ export function DocContent({ page, doc, site, reference: preparedReference }: Do
         };
 
   return (
-    <article className="min-w-0 grow" {...pagefindAttrs}>
-      {eyebrow && <div className="text-sm font-medium text-primary">{eyebrow}</div>}
-      {/* The title flexes from a zero basis, so the actions only wrap onto their
-          own row when they can't fit beside its longest word (mobile). */}
-      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
-        {title && (
-          <h1 className="mt-2 grow basis-0 text-4xl text-foreground leading-[1.2] tracking-[-0.03em] [font-family:var(--font-heading)] [font-weight:var(--font-heading-weight,700)]">
-            {title}
-          </h1>
+    <article className="shiso:min-w-0 shiso:grow" {...pagefindAttrs}>
+      <header data-shiso-ui="">
+        {eyebrow && (
+          <div className="shiso:text-sm shiso:font-medium shiso:text-primary">{eyebrow}</div>
         )}
-        <ContextualMenu options={contextualOptions} labels={site.labels} />
-      </div>
-      {operation && (
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <Badge
-            color={methodColor(operation.webhook ? 'WEBHOOK' : operation.method)}
-            size="sm"
-            className="font-mono"
-          >
-            {operation.webhook ? 'WEBHOOK' : operation.method}
-          </Badge>
-          <code className="font-mono text-muted-foreground text-sm">{operation.path}</code>
-          {operation.deprecated && (
-            <Badge color="red" size="sm" stroke>
-              deprecated
-            </Badge>
+        {/* The title flexes from a zero basis, so the actions only wrap onto their
+            own row when they can't fit beside its longest word (mobile). */}
+        <div className="shiso:flex shiso:flex-wrap shiso:items-start shiso:justify-between shiso:gap-x-4 shiso:gap-y-3">
+          {title && (
+            <h1 className="shiso:mt-2 shiso:grow shiso:basis-0 shiso:font-heading shiso:text-4xl shiso:text-foreground shiso:leading-[1.2] shiso:tracking-[-0.03em] shiso:[font-weight:var(--shiso-font-heading-weight,700)]">
+              {title}
+            </h1>
           )}
+          <ContextualMenu options={contextualOptions} labels={site.labels} />
         </div>
-      )}
-      {description && (
-        <p className="mt-3 mb-8 text-lg text-muted-foreground leading-relaxed">{description}</p>
-      )}
+        {operation && (
+          <div className="shiso:mt-3 shiso:flex shiso:flex-wrap shiso:items-center shiso:gap-2">
+            <Badge
+              color={methodColor(operation.webhook ? 'WEBHOOK' : operation.method)}
+              size="sm"
+              className="shiso:font-mono"
+            >
+              {operation.webhook ? 'WEBHOOK' : operation.method}
+            </Badge>
+            <code className="shiso:font-mono shiso:text-muted-foreground shiso:text-sm">
+              {operation.path}
+            </code>
+            {operation.deprecated && (
+              <Badge color="red" size="sm" stroke>
+                deprecated
+              </Badge>
+            )}
+          </div>
+        )}
+        {description && (
+          <p className="shiso:mt-3 shiso:mb-8 shiso:text-lg shiso:text-muted-foreground shiso:leading-relaxed">
+            {description}
+          </p>
+        )}
+      </header>
       <div className="docs-markdown">
         <Content />
       </div>
@@ -174,23 +182,30 @@ export function DocContent({ page, doc, site, reference: preparedReference }: Do
         }
       />
       {related.length > 0 && (
-        <nav className="mt-8" aria-label={site.labels.relatedTopics} data-pagefind-ignore>
-          <div className="text-sm text-muted-foreground">{site.labels.relatedTopics}</div>
-          <ul className="mt-3 flex flex-col gap-2 text-sm">
+        <nav
+          data-shiso-ui=""
+          className="shiso:mt-8"
+          aria-label={site.labels.relatedTopics}
+          data-pagefind-ignore
+        >
+          <div className="shiso:text-sm shiso:text-muted-foreground">
+            {site.labels.relatedTopics}
+          </div>
+          <ul className="shiso:mt-3 shiso:flex shiso:flex-col shiso:gap-2 shiso:text-sm">
             {related.map(({ href, title, external }) => (
-              <li key={href} className="flex items-center gap-2">
-                <FileText size={14} className="shrink-0 text-muted-foreground" />
+              <li key={href} className="shiso:flex shiso:items-center shiso:gap-2">
+                <FileText size={14} className="shiso:shrink-0 shiso:text-muted-foreground" />
                 {external ? (
                   <a
                     href={href}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-foreground hover:text-primary"
+                    className="shiso:text-foreground shiso:hover:text-primary"
                   >
                     {title}
                   </a>
                 ) : (
-                  <Link to={href} className="text-foreground hover:text-primary">
+                  <Link to={href} className="shiso:text-foreground shiso:hover:text-primary">
                     {title}
                   </Link>
                 )}
@@ -199,7 +214,11 @@ export function DocContent({ page, doc, site, reference: preparedReference }: Do
           </ul>
         </nav>
       )}
-      <div className="mt-8 flex items-end justify-between" data-pagefind-ignore>
+      <div
+        data-shiso-ui=""
+        className="shiso:mt-8 shiso:flex shiso:items-end shiso:justify-between"
+        data-pagefind-ignore
+      >
         <NavigationButton {...prev} eyebrow={site.labels.previousPage} isPrev />
         <NavigationButton {...next} eyebrow={site.labels.nextPage} />
       </div>
@@ -220,7 +239,7 @@ const NavigationButton = ({
   isPrev?: boolean;
 }) => {
   if (!url || !label) {
-    return <div className="flex-1" />;
+    return <div className="shiso:flex-1" />;
   }
 
   return (
@@ -229,25 +248,30 @@ const NavigationButton = ({
       // The link stretches across its half of the row so the whole box is
       // clickable, not just the text. Vertical margin became padding for the
       // same reason.
-      className={cn('group flex flex-1 items-end gap-3 py-3 text-base text-foreground', {
-        'justify-end text-right': !isPrev,
-      })}
+      className={cn(
+        'shiso:group shiso:flex shiso:flex-1 shiso:items-end shiso:gap-3 shiso:py-3 shiso:text-base shiso:text-foreground',
+        {
+          'shiso:justify-end shiso:text-right': !isPrev,
+        },
+      )}
       rel={isPrev ? 'prev' : 'next'}
     >
       {isPrev && (
         <ArrowLeft
           size={14}
-          className="mb-[0.3rem] text-muted-foreground transition-colors group-hover:text-foreground"
+          className="shiso:mb-[0.3rem] shiso:text-muted-foreground shiso:transition-colors shiso:group-hover:text-foreground"
         />
       )}
-      <span className="flex flex-col">
-        <span className="text-xs font-bold text-muted-foreground">{eyebrow}</span>
-        <span className="font-medium transition-colors group-hover:text-primary">{label}</span>
+      <span className="shiso:flex shiso:flex-col">
+        <span className="shiso:text-xs shiso:font-bold shiso:text-muted-foreground">{eyebrow}</span>
+        <span className="shiso:font-medium shiso:transition-colors shiso:group-hover:text-primary">
+          {label}
+        </span>
       </span>
       {!isPrev && (
         <ArrowRight
           size={14}
-          className="mb-[0.3rem] text-muted-foreground transition-colors group-hover:text-foreground"
+          className="shiso:mb-[0.3rem] shiso:text-muted-foreground shiso:transition-colors shiso:group-hover:text-foreground"
         />
       )}
     </Link>

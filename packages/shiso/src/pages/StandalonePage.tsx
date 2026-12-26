@@ -31,13 +31,13 @@ export function StandalonePageView({ page, site }: { page: StandalonePage; site:
   const isComponentPage = page.filePath.endsWith('.tsx');
 
   return (
-    <div className="flex grow flex-col">
+    <div data-slot="standalone-page" className="shiso:flex shiso:grow shiso:flex-col">
       {isComponentPage ? (
-        <div className="grow">
+        <div data-slot="standalone-content" className="shiso:flex shiso:grow shiso:flex-col">
           <Content />
         </div>
       ) : (
-        <article className="grow py-8">
+        <article className="shiso:grow shiso:py-8">
           <div className="docs-markdown">
             <Content />
           </div>

@@ -79,16 +79,17 @@ export function PageActions({
     <>
       {(lastUpdated || href) && (
         <div
-          className="mt-8 flex items-baseline gap-4 text-sm text-muted-foreground"
+          data-shiso-ui=""
+          className="shiso:mt-8 shiso:flex shiso:items-baseline shiso:gap-4 shiso:text-sm shiso:text-muted-foreground"
           data-pagefind-ignore
         >
-          {lastUpdated && <div className="min-w-0">{lastUpdated}</div>}
+          {lastUpdated && <div className="shiso:min-w-0">{lastUpdated}</div>}
           {href && (
             <a
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-auto inline-flex shrink-0 items-center gap-1.5 text-right no-underline hover:text-primary"
+              className="shiso:ml-auto shiso:inline-flex shiso:shrink-0 shiso:items-center shiso:gap-1.5 shiso:text-right shiso:no-underline shiso:hover:text-primary"
             >
               {site.editLink?.label || site.labels.editPage}
               <ExternalLink size={14} aria-hidden="true" />
@@ -98,15 +99,16 @@ export function PageActions({
       )}
       {feedback && (
         <div
-          className="mt-8 flex flex-col gap-2 border-t border-border pt-6 text-sm"
+          data-shiso-ui=""
+          className="shiso:mt-8 shiso:flex shiso:flex-col shiso:gap-2 shiso:border-t shiso:border-border shiso:pt-6 shiso:text-sm"
           aria-busy={status === 'pending'}
           data-pagefind-ignore
         >
           <fieldset
             aria-label={feedback.prompt || site.labels.feedbackPrompt}
-            className="flex flex-wrap items-center gap-2"
+            className="shiso:flex shiso:flex-wrap shiso:items-center shiso:gap-2"
           >
-            <span className="mr-2 text-muted-foreground">
+            <span className="shiso:mr-2 shiso:text-muted-foreground">
               {feedback.prompt || site.labels.feedbackPrompt}
             </span>
             {[true, false].map(helpful => (
@@ -116,7 +118,7 @@ export function PageActions({
                 aria-pressed={rating === helpful}
                 disabled={status === 'pending' || status === 'success'}
                 onClick={() => void submit(helpful)}
-                className="rounded-md border border-border px-3 py-1.5 text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-default disabled:opacity-60 aria-pressed:border-primary aria-pressed:text-primary"
+                className="shiso:rounded-md shiso:border shiso:border-border shiso:px-3 shiso:py-1.5 shiso:text-foreground shiso:hover:bg-muted shiso:focus-visible:outline-2 shiso:focus-visible:outline-offset-2 shiso:focus-visible:outline-primary shiso:disabled:cursor-default shiso:disabled:opacity-60 shiso:aria-pressed:border-primary shiso:aria-pressed:text-primary"
               >
                 {helpful
                   ? feedback.helpfulLabel || site.labels.feedbackYes
@@ -124,7 +126,7 @@ export function PageActions({
               </button>
             ))}
           </fieldset>
-          <div role="status" aria-live="polite" className="text-muted-foreground">
+          <div role="status" aria-live="polite" className="shiso:text-muted-foreground">
             {status === 'success' && (feedback.successMessage || site.labels.feedbackSuccess)}
             {status === 'error' && (feedback.errorMessage || site.labels.feedbackError)}
           </div>

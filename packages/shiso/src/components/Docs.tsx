@@ -34,7 +34,7 @@ function NotFound({ site }: { site: SiteModel }) {
   }, [redirect, navigate]);
 
   return (
-    <div className="py-16 text-center">
+    <div data-shiso-ui="" className="shiso:py-16 shiso:text-center">
       <h1>{title || site.labels.notFound}</h1>
       {description && <p>{renderInlineMarkdown(description)}</p>}
     </div>
@@ -50,8 +50,8 @@ export interface DocsProps {
 export function Docs({ page, doc, site }: DocsProps) {
   if (!page || !doc) {
     return (
-      <div className="flex min-h-full flex-col">
-        <div className="grow">
+      <div className="shiso:flex shiso:min-h-full shiso:flex-col">
+        <div className="shiso:grow">
           <NotFound site={site} />
         </div>
         <Footer footer={site.footer} />
@@ -103,10 +103,13 @@ function DocsBody({
   }, [pathname]);
 
   return (
-    <div className="flex min-h-full flex-col gap-6 lg:gap-0">
-      <div className="flex items-start gap-12 pt-6 lg:min-h-[calc(100dvh-var(--header-height))]">
-        <div className="hidden min-w-0 max-w-60 basis-60 flex-col gap-4 self-start lg:sticky lg:top-[calc(var(--header-height)+1.5rem)] lg:flex lg:h-[calc(100dvh-var(--header-height)-3rem)] lg:shrink-0">
-          <SearchSlot site={site} position="sidebar" className="w-full" />
+    <div className="shiso:flex shiso:min-h-full shiso:flex-col shiso:gap-6 shiso:lg:gap-0">
+      <div className="shiso:flex shiso:items-start shiso:gap-12 shiso:pt-6 shiso:lg:min-h-[calc(100dvh-var(--shiso-header-height))]">
+        <div
+          data-shiso-ui=""
+          className="shiso:hidden shiso:min-w-0 shiso:max-w-60 shiso:basis-60 shiso:flex-col shiso:gap-4 shiso:self-start shiso:lg:sticky shiso:lg:top-[calc(var(--shiso-header-height)+1.5rem)] shiso:lg:flex shiso:lg:h-[calc(100dvh-var(--shiso-header-height)-3rem)] shiso:lg:shrink-0"
+        >
+          <SearchSlot site={site} position="sidebar" className="shiso:w-full" />
           <SideNav
             tabs={tabs}
             navigation={navigation}
@@ -119,10 +122,10 @@ function DocsBody({
             collapseLabel={site.labels.collapse}
           />
         </div>
-        <div className="flex min-w-0 grow self-stretch flex-col">
-          <div className="flex grow items-start gap-12">
+        <div className="shiso:flex shiso:min-w-0 shiso:grow shiso:self-stretch shiso:flex-col">
+          <div className="shiso:flex shiso:grow shiso:items-start shiso:gap-12">
             <DocContent page={page} doc={doc} site={site} reference={reference} />
-            <div className="hidden min-w-0 max-w-60 basis-60 self-start lg:sticky lg:top-[calc(var(--header-height)+1.5rem)] lg:block lg:shrink-0">
+            <div className="shiso:hidden shiso:min-w-0 shiso:max-w-60 shiso:basis-60 shiso:self-start shiso:lg:sticky shiso:lg:top-[calc(var(--shiso-header-height)+1.5rem)] shiso:lg:block shiso:lg:shrink-0">
               {panel ?? (
                 <PageLinks
                   items={toc}
@@ -132,7 +135,7 @@ function DocsBody({
               )}
             </div>
           </div>
-          <Footer footer={site.footer} className="lg:mr-72" />
+          <Footer footer={site.footer} className="shiso:lg:mr-72" />
         </div>
       </div>
     </div>

@@ -38,12 +38,12 @@ export function PropertiesTable({ children }: PropertiesTableProps) {
   // Rendered as a plain table so the .docs-markdown table rules in global.css
   // style it exactly like a GFM table; only column widths are set here.
   return (
-    <div data-slot="properties-table" className="my-4 overflow-x-auto">
-      <table className="m-0 table-fixed [overflow-wrap:anywhere]">
+    <div data-slot="properties-table" className="shiso:my-4 shiso:overflow-x-auto">
+      <table className="shiso:m-0 shiso:table-fixed shiso:[overflow-wrap:anywhere]">
         <thead>
           <tr>
-            <th className="w-[30%]">{labels.fieldName}</th>
-            <th className="w-[15%]">{labels.fieldType}</th>
+            <th className="shiso:w-[30%]">{labels.fieldName}</th>
+            <th className="shiso:w-[15%]">{labels.fieldType}</th>
             <th>{labels.fieldDescription}</th>
           </tr>
         </thead>
@@ -69,7 +69,7 @@ function PropertiesTableRow({
     <>
       <tr>
         <td>
-          <span className="inline-flex flex-wrap items-center gap-2">
+          <span className="shiso:inline-flex shiso:flex-wrap shiso:items-center shiso:gap-2">
             {name}
             {required ? (
               <Badge size="sm" tone="primary">
@@ -80,10 +80,10 @@ function PropertiesTableRow({
           </span>
         </td>
         <td>{displayValue(type)}</td>
-        <td className="[&_p]:m-0">
+        <td className="shiso:[&_p]:m-0">
           {children}
           {defaultValue ? (
-            <span className="mt-1 block text-muted-foreground">
+            <span className="shiso:mt-1 shiso:block shiso:text-muted-foreground">
               {labels.fieldDefault} {defaultValue}
             </span>
           ) : null}
@@ -93,7 +93,7 @@ function PropertiesTableRow({
         <tr>
           <td
             colSpan={3}
-            className="[&>[data-slot=collapsible]]:my-0 [&_[data-slot=collapsible-trigger]]:py-1 [&_[data-slot=properties-table]]:my-2"
+            className="shiso:[&>[data-slot=collapsible]]:my-0 shiso:[&_[data-slot=collapsible-trigger]]:py-1 shiso:[&_[data-slot=properties-table]]:my-2"
           >
             {details}
           </td>

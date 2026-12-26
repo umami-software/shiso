@@ -19,7 +19,7 @@ function AccordionSection({ value, title, icon, children }: AccordionProps & { v
   return (
     <AccordionItem value={value} className={styles.accordionItem}>
       <AccordionTrigger className={styles.accordionTrigger}>
-        <span className="flex min-w-0 items-center gap-2">
+        <span className="shiso:flex shiso:min-w-0 shiso:items-center shiso:gap-2">
           {resolveIcon(icon)}
           {title}
         </span>

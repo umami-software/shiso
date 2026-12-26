@@ -13,11 +13,11 @@ export function Layout({ children, site }: { children: ReactNode; site: SiteMode
   useHead(pathname);
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="shiso:flex shiso:min-h-dvh shiso:flex-col">
       <Banner banner={site.banner} dismissLabel={site.labels.dismissBanner} />
       <Header site={site} />
-      <div className="mx-auto flex min-h-0 w-full max-w-[1600px] grow flex-col px-5">
-        <main className="flex min-h-0 grow flex-col">{children}</main>
+      <div className="shiso:mx-auto shiso:box-border shiso:flex shiso:min-h-0 shiso:w-full shiso:max-w-[1600px] shiso:grow shiso:flex-col shiso:px-5">
+        <main className="shiso:flex shiso:min-h-0 shiso:grow shiso:flex-col">{children}</main>
       </div>
     </div>
   );
