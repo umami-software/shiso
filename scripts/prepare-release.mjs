@@ -13,7 +13,7 @@ const RELEASE_PACKAGES = {
   shiso: {
     name: '@umami/shiso',
     root: path.join(REPOSITORY_ROOT, 'packages/shiso'),
-    tagPrefix: 'shiso-v',
+    tagPrefix: 'v',
   },
 };
 const SEMVER_PATTERN =

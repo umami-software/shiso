@@ -39,17 +39,24 @@ describe('release metadata validation', () => {
   });
 
   it('accepts the Shiso framework tag', () => {
-    const tag = `shiso-v${frameworkMetadata.version}`;
+    const tag = `v${frameworkMetadata.version}`;
     const result = runReleaseCheck(tag, 'shiso');
 
     expect(result.status).toBe(0);
     expect(result.stdout).toContain(`Release metadata is valid: ${tag}`);
   });
 
+  it('rejects the old shiso-prefixed framework tag', () => {
+    const result = runReleaseCheck(`shiso-v${frameworkMetadata.version}`, 'shiso');
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain(`Expected "v${frameworkMetadata.version}"`);
+  });
+
   it('uses a filesystem-safe tarball name for the scoped framework package', () => {
     const outputDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'shiso-release-test-'));
     const outputsFile = path.join(outputDirectory, 'github-output.txt');
-    const tag = `shiso-v${frameworkMetadata.version}`;
+    const tag = `v${frameworkMetadata.version}`;
     const result = spawnSync(
       process.execPath,
       [script, '--package', 'shiso', tag, '--output-dir', outputDirectory],

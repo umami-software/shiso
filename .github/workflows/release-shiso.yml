@@ -3,7 +3,7 @@ name: Release shiso
 on:
   push:
     tags:
-      - shiso-v*
+      - 'v[0-9]*'
 
 permissions:
   contents: write
@@ -50,10 +50,15 @@ jobs:
           --tag "${{ steps.release.outputs.npm_tag }}"
           --provenance
           --no-git-checks
-      - name: Create GitHub release
+      - name: Attach package to existing release or create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "${{ steps.release.outputs.tarball }}#npm package" --clobber
+            exit 0
+          fi
+
           arguments=(
             "$GITHUB_REF_NAME"
             "${{ steps.release.outputs.tarball }}#npm package"
