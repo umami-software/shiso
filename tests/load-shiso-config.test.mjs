@@ -87,10 +87,7 @@ describe('loadShisoConfig', () => {
 
   it.each(['shiso.config.mjs', 'shiso.config.js'])('loads %s', async filename => {
     const root = await temporaryProject();
-    await fs.writeFile(
-      path.join(root, filename),
-      `export default { docsPrefix: '/help' };\n`,
-    );
+    await fs.writeFile(path.join(root, filename), `export default { docsPrefix: '/help' };\n`);
 
     const result = await loadShisoConfig({ root });
 

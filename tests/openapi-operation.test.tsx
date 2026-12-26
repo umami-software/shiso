@@ -282,9 +282,9 @@ describe('webhooks and schema pages', () => {
   };
 
   it('renders webhooks with a payload section and never a playground', () => {
-    expect(operationSections(webhook, undefined, { playground: true }).map(entry => entry.id)).toEqual(
-      ['payload', 'responses'],
-    );
+    expect(
+      operationSections(webhook, undefined, { playground: true }).map(entry => entry.id),
+    ).toEqual(['payload', 'responses']);
     const html = renderToStaticMarkup(<OpenApiOperation operation={webhook} playground={{}} />);
     expect(html).toContain('id="payload"');
     expect(html).toContain('>Payload<');
@@ -321,8 +321,8 @@ describe('webhooks and schema pages', () => {
     expect(html).toContain('id="example"');
     expect(html).toContain('>id<');
     expect(html).toContain('&quot;id&quot;: &quot;1&quot;');
-    expect(renderToStaticMarkup(<OpenApiSchema page={{ ...page, example: undefined }} />)).not.toContain(
-      'id="example"',
-    );
+    expect(
+      renderToStaticMarkup(<OpenApiSchema page={{ ...page, example: undefined }} />),
+    ).not.toContain('id="example"');
   });
 });

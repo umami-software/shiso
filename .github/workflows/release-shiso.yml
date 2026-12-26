@@ -41,7 +41,7 @@ jobs:
       - run: pnpm build
       - run: pnpm test:create-app
       - name: Pack npm artifact
-        run: pnpm --dir packages/shiso pack --out "${{ steps.release.outputs.tarball }}"
+        run: pnpm --dir packages/shiso pack --out "$GITHUB_WORKSPACE/${{ steps.release.outputs.tarball }}"
       - name: Publish to npm
         if: steps.release.outputs.published != 'true'
         run: >-

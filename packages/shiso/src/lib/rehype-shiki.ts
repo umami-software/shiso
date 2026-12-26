@@ -139,7 +139,9 @@ async function highlightBlock(pre: MdNode, code: MdNode, config: ResolvedCodeBlo
   // raw definition so CodeBlock can hand it over untouched.
   if (requested === 'mermaid') {
     const metaRaw = typeof code.data?.meta === 'string' ? code.data.meta : '';
-    const placement = metaRaw.match(/placement=["'](top-left|top-right|bottom-left|bottom-right)["']/)?.[1];
+    const placement = metaRaw.match(
+      /placement=["'](top-left|top-right|bottom-left|bottom-right)["']/,
+    )?.[1];
     const actions = metaRaw.match(/actions=\{(true|false)\}/)?.[1];
     pre.properties = {
       ...(pre.properties as Properties),
