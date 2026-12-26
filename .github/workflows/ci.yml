@@ -18,10 +18,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm exec tsc --noEmit
-      - run: pnpm test
       - run: pnpm release:check
       - run: pnpm release:check:shiso
       - run: pnpm build
+      - run: pnpm test
       - run: pnpm test:multi-scope
       - run: pnpm test:create-app
 

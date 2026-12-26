@@ -37,8 +37,8 @@ jobs:
           --check-registry
       - run: pnpm lint
       - run: pnpm exec tsc --noEmit
-      - run: pnpm test
       - run: pnpm build
+      - run: pnpm test
       - run: pnpm test:create-app
       - name: Pack npm artifact
         run: pnpm --dir packages/shiso pack --out "$GITHUB_WORKSPACE/${{ steps.release.outputs.tarball }}"
