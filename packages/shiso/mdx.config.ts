@@ -60,38 +60,46 @@ function rehypeZoomableImages() {
 export function shisoMdx(options: ShisoMdxOptions = {}): Plugin {
   const codeBlocks = options.codeBlocks || resolveCodeBlockConfig();
 
+  const compiler = mdx({
+    providerImportSource: '@mdx-js/react',
+    remarkPlugins: [
+      remarkFrontmatter,
+      remarkMdxFrontmatter,
+      remarkGfm,
+      ...(options.remarkPlugins || []),
+      remarkToc,
+    ],
+    rehypePlugins: [
+      ...(options.rehypePlugins || []),
+      [rehypeShiki, codeBlocks],
+      rehypeZoomableImages,
+      rehypeSlug,
+      [
+        // Must follow rehypeSlug: the anchor href points at the id it sets.
+        rehypeAutolinkHeadings,
+        {
+          behavior: 'append',
+          // A per-heading label keeps the permalink keyboard-reachable and
+          // distinguishable, rather than aria-hidden and mouse-only.
+          properties: (node: MdNode) => ({
+            className: 'heading-anchor',
+            'aria-label': `Permalink to “${toText(node)}”`,
+          }),
+          content: { type: 'text', value: '#' },
+        },
+      ],
+    ],
+  });
+
   return {
     // Must run before vite:react-babel so MDX is compiled to JSX first.
     enforce: 'pre',
-    ...mdx({
-      providerImportSource: '@mdx-js/react',
-      remarkPlugins: [
-        remarkFrontmatter,
-        remarkMdxFrontmatter,
-        remarkGfm,
-        ...(options.remarkPlugins || []),
-        remarkToc,
-      ],
-      rehypePlugins: [
-        ...(options.rehypePlugins || []),
-        [rehypeShiki, codeBlocks],
-        rehypeZoomableImages,
-        rehypeSlug,
-        [
-          // Must follow rehypeSlug: the anchor href points at the id it sets.
-          rehypeAutolinkHeadings,
-          {
-            behavior: 'append',
-            // A per-heading label keeps the permalink keyboard-reachable and
-            // distinguishable, rather than aria-hidden and mouse-only.
-            properties: (node: MdNode) => ({
-              className: 'heading-anchor',
-              'aria-label': `Permalink to “${toText(node)}”`,
-            }),
-            content: { type: 'text', value: '#' },
-          },
-        ],
-      ],
-    }),
+    ...compiler,
+    transform(value, id) {
+      // Vite already turns ?raw imports into JS strings. MDX strips the query
+      // before checking file extensions and would compile them a second time.
+      if (/[?&]raw(?:&|$)/.test(id)) return;
+      return compiler.transform(value, id);
+    },
   } as Plugin;
 }
